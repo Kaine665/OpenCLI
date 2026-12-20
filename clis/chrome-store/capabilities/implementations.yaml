@@ -1,0 +1,314 @@
+sources:
+  migration-base:
+    type: local-source
+    name: Previous local adapter / chrome
+    location: previous local adapter source
+    version: 0.1.0
+    commit: null
+    note: 迁移自工作区已有代码；源目录未提供 Git 版本，以各能力文件 SHA-256 标识迁入内容。
+  cdp:
+    type: api
+    name: Chrome DevTools Protocol
+    version: null
+    documentation: https://chromedevtools.github.io/devtools-protocol/
+  cws-v2:
+    type: api
+    name: Chrome Web Store API
+    version: v2
+    base: https://chromewebstore.googleapis.com
+  google-oauth2:
+    type: api
+    name: Google OAuth 2.0
+    version: "2.0"
+    documentation: https://developers.google.com/identity/protocols/oauth2/service-account
+  cws-console:
+    type: api
+    name: Chrome Web Store 开发者控制台
+    version: null
+  browser-launcher:
+    type: local-source
+    name: MarketingAutomation Browser launch.ps1
+    location: "%LOCALAPPDATA%/MarketingAutomation/Browser/launch.ps1"
+    version: null
+    commit: null
+    note: 复用既有专用浏览器启动器及对应用户数据目录。
+  session-maintenance-core:
+    type: local-source
+    name: 本项目的会话维护实现
+    path: core/session.mjs
+    version: v1
+  write-validation-v1:
+    type: local-source
+    name: UPA 危险操作前置与回读加固
+    path: core/write-result.mjs
+    version: v1
+implementations:
+  maintain_api_auth-v1:
+    ability: maintain_api_auth
+    file: abilities/maintain_api_auth.mjs
+    sources:
+      - ref: google-oauth2
+        purpose: 服务账号或 refresh token 换取新的访问令牌
+      - ref: cws-v2
+        purpose: 对照目标发布商的实际条目状态核验令牌
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: dbd538bb64ab5e3bcd17ac92d2bb629db20c6fd7099a7bb40f5c18a12516fa2c
+    previous-tested-verification-fingerprint: 370933d2077445711830231c6617f6e0fb0c3b6f017825f69bf3b125be9968e5
+    previous-fingerprint-basis: real-read
+  where-v1:
+    ability: where
+    file: abilities/where.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器连接和调试端口查询
+    migration-sha256: 5adb47b5e4dea608a0da4ac1e9afbe5e2acf446c1afb8609ff68a08abed7b0a0
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: ba4ff88456747840ae8263b2e91cba311cc7e0ed2f55f9b070121d993a6ade05
+    previous-tested-verification-fingerprint: 92b6f335b73827e16f4fe7f3e89b2823c70110a43cbbfea3754988001554d056
+    previous-fingerprint-basis: historical-baseline
+  whoami-v1:
+    ability: whoami
+    file: abilities/whoami.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: cws-console
+        purpose: 控制台页面实现
+    migration-sha256: c2a1c238076327ce5df5dc5ee0572fbecb7b23cdc1b98b30fef8c57618d144df
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 0bdfe48f44c5521ac5af7398783de00310df64986bbb124b72fbc522be0b357d
+    previous-tested-verification-fingerprint: e1f67ac59c58961711e7fa5dde7ec33c8aa82b2762c8913e8850032be3d084d3
+    previous-fingerprint-basis: historical-baseline
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 实际登录身份与本机登记账号 ID 一致
+  list_items-v1:
+    ability: list_items
+    file: abilities/list_items.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: cws-console
+        purpose: 控制台页面实现
+    migration-sha256: 01f0c6b94466e7cd5c029133a859eb8d8b947a0c58eea1a3f579678583e888c6
+    tested-time: null
+    previous-tested-time: null
+    verification-note: 2026-12-19 缓存外置后真实控制台复验受阻，Google 要求重新验证身份。
+  status-v1:
+    ability: status
+    file: abilities/status.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: cws-v2
+        purpose: 官方 API 实现
+        operation: fetchStatus
+      - ref: cws-console
+        purpose: 控制台回退实现
+    migration-sha256: 93d44e79696f19f26b1638ead9dd1cd088e6c6bd9d34565b49b072ae90d90c37
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: db3b67512e64ab429c748a750ba175c75fe233fe8a5af9867294b39b09220bcc
+    previous-tested-verification-fingerprint: 5b79dd6b1c9e051ae939fee4eeb090e917cf52d1f04f6a30cc15e744323457ac
+    previous-fingerprint-basis: real-read
+  package_info-v1:
+    ability: package_info
+    file: abilities/package_info.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: cws-console
+        purpose: 控制台页面实现
+    migration-sha256: 13f2cbb680a127609e266db911072e146b8c8cbe4a2380affd91692070b7e3ec
+    tested-time: null
+    previous-tested-time: 2026-12-07
+    previous-tested-fingerprint: 486b57f8158a332488eb71ad455d2524352707b9781e2e7918d82e8cd3d81ce0
+    previous-fingerprint-basis: historical-baseline
+  listing_read-v1:
+    ability: listing_read
+    file: abilities/listing_read.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: cws-console
+        purpose: 控制台页面实现
+    migration-sha256: 5a5cdd8d082391b980d4cff7cfae87da30173dc8c3cb4392fc0f50f0729a0c5c
+    tested-time: null
+    previous-tested-time: 2026-12-07
+    previous-tested-fingerprint: fd0980fc5d257f4b42767e812da4427d0ad09968355bb719745d0aee54cc79b2
+    previous-fingerprint-basis: historical-baseline
+  metrics-v1:
+    ability: metrics
+    file: abilities/metrics.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: cws-v2
+        purpose: 官方 API 实现
+        operation: queryMetrics
+      - ref: cws-console
+        purpose: 控制台回退实现
+    migration-sha256: 4183429e785cb84b5bff2b92882d9b87c477734969c79d395c4a1f12ab5ad3b7
+    tested-time: null
+    previous-tested-time: 2026-12-07
+    previous-tested-fingerprint: 9fdfae04f5d240e5763dfd470c849874616751e3447a4ff2785aaf178a6ce759
+    previous-fingerprint-basis: historical-baseline
+  ratings-v1:
+    ability: ratings
+    file: abilities/ratings.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: cws-v2
+        purpose: 官方 API 实现
+        operation: ratingSummary
+      - ref: cws-console
+        purpose: 控制台回退实现
+    migration-sha256: 672a08982248dd5e729d6110cc0f94cbc6942f9076981d57fd15917a364df177
+    tested-time: null
+    previous-tested-time: 2026-12-07
+    previous-tested-fingerprint: c58b1a44bbacc428e7c2d2bcc30d326a5f0aacf023c6b1ec6635b8b0158e80b7
+    previous-fingerprint-basis: historical-baseline
+  reviews-v1:
+    ability: reviews
+    file: abilities/reviews.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cws-v2
+        purpose: 官方 API 实现
+        operation: fetchReviews
+    migration-sha256: d8d1e85186e430f89251aec5aafa894e7529d8cc9663db66797917578156571d
+    tested-time: null
+    previous-tested-time: 2026-12-07
+    previous-tested-fingerprint: 9bac03cddcd828de8942d8c4e9043027fffe09aae1412a994cf3be0b735be3af
+    previous-fingerprint-basis: historical-baseline
+  publish-v1:
+    ability: publish
+    file: abilities/publish.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cws-v2
+        purpose: 官方 API 实现
+        operation: publish
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: acb080ccec8966f2071c231838f161ad77d166cbac65698a3d3dadc116678e37
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: fbe0f98ed30e166c7c8cd1ead6208f339f44550b896f57e7a5407265f08240bb
+    dry-run-verification-fingerprint: 9d97014ae78f946f7cb264c21f5bcdd81005c06d5e49c8c715daef30db7bc650
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    previous-tested-time: null
+    opencli-verification: dry-run
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 模拟明确条目 ID，返回拟提交参数和 dryRun true
+  cancel-v1:
+    ability: cancel
+    file: abilities/cancel.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cws-v2
+        purpose: 官方 API 实现
+        operation: cancelSubmission
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: cb8e8f31648e451ceb5c069fa86f55ad165580df177764b40c69595aa30c976e
+    tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    previous-tested-time: null
+  rollback-v1:
+    ability: rollback
+    file: abilities/rollback.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cws-v2
+        purpose: 官方 API 实现
+        operation: rollback
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: e68c65f9bdc4c5a5be9b28cd7b36a45f61f90e598ecda2fd64968a84a6e0652b
+    tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    previous-tested-time: null
+  deploy-v1:
+    ability: deploy
+    file: abilities/deploy.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cws-v2
+        purpose: 官方 API 实现
+        operation: setPublishedDeployPercentage
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 95ee60fb3da69aec2b300f5be37e36468e4c5c2b13ddd58b41182bb5f1d84042
+    tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    previous-tested-time: null
+  upload-v1:
+    ability: upload
+    file: abilities/upload.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cws-v2
+        purpose: 官方 API 实现
+        operation: upload
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 472a6b44db6d6ec9fc6a55657a02f703f52984809decf709559a614f7c21aa0e
+    tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    previous-tested-time: null
+  maintain_session-v1:
+    ability: maintain_session
+    file: abilities/maintain_session.mjs
+    sources:
+      - ref: browser-launcher
+        purpose: 确认专用 profile 归属并在需要时启动 Chrome
+      - ref: migration-base
+        purpose: 复用该平台已有 whoami 登录态核验
+        path: abilities/whoami.mjs
+      - ref: session-maintenance-core
+        purpose: 统一的 profile 归属检查、启动决策与账号状态核验
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 4b2e1f1813958a7799c8566fdc95f15426b99cf8569a905b580b92df05f4e51c
+    previous-fingerprint-basis: historical-baseline

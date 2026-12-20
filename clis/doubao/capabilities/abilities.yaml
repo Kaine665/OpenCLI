@@ -1,0 +1,225 @@
+version: 2
+platform: doubao
+categories:
+  - name: 客户端与账号
+    slug: client
+    abilities:
+      - name: 查询客户端版本
+        slug: cli_version
+        using: true
+        tested-time: 2026-12-20
+        channel: cli
+        risk: none
+        verify: 比较实际执行的官方 CLI 版本与登记版本
+        implementation: cli_version-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao cli-version
+        opencli-verification: read-verified
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 原生 CLI 版本 2.37.2 与来源登记一致
+      - name: 查看原生命令帮助
+        slug: cli_help
+        using: true
+        tested-time: null
+        channel: cli
+        risk: none
+        verify: 核对本机实际命令帮助及关键用法
+        implementation: cli_help-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao cli-help
+        opencli-verification: pending
+      - name: 查询账号身份
+        slug: whoami
+        using: true
+        tested-time: null
+        channel: cli
+        risk: none
+        verify: 核对实际登录状态及用户ID
+        implementation: whoami-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao upa-whoami
+        opencli-verification: pending
+      - name: 检查持续登录态
+        slug: maintain_session
+        using: true
+        tested-time: null
+        channel: cli
+        risk: low
+        effect: read-only
+        verify: 官方 auth status --verify 返回真实有效账号
+        implementation: maintain_session-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao maintain-session
+        opencli-verification: pending
+      - name: 人工登录授权
+        slug: authorize
+        using: true
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 人工完成登录后查询实际账号
+        implementation: authorize-v1
+        previous-tested-time: null
+        opencli-command: doubao authorize
+        opencli-verification: pending
+      - name: 退出账号
+        slug: logout
+        using: true
+        tested-time: null
+        channel: cli
+        risk: high
+        note: 会停止当前账号下运行的任务，真实退出尚未验收
+        verify: 执行前核对账号及服务状态并回读明确未登录
+        implementation: logout-v1
+        previous-tested-time: null
+        opencli-command: doubao logout
+        opencli-verification: pending
+  - name: 模型和会话
+    slug: sessions
+    abilities:
+      - name: 列出可用模型
+        slug: list_models
+        using: true
+        tested-time: null
+        channel: cli
+        risk: none
+        verify: 模型ID及支持推理强度与原生查询一致
+        implementation: list_models-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao list-models
+        opencli-verification: observed-read
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 原生查询返回 21 个模型，格式校验通过
+      - name: 列出未归档会话
+        slug: list_sessions
+        using: true
+        tested-time: null
+        channel: cli
+        risk: none
+        verify: 会话ID与原生分页查询一致并保留续页游标
+        implementation: list_sessions-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao list-sessions
+        opencli-verification: pending
+      - name: 导出指定会话历史
+        slug: export_session
+        using: true
+        tested-time: null
+        channel: cli
+        risk: none
+        verify: 核对指定会话的实际提示词和响应
+        implementation: export_session-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao export-session
+        opencli-verification: pending
+      - name: 执行单次任务
+        slug: run_task
+        using: true
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 真实任务返回会话ID并通过会话历史核对本次提示词和输出
+        implementation: run_task-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao run-task
+        opencli-verification: pending
+      - name: 继续指定会话任务
+        slug: resume_task
+        using: true
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 指定会话ID一致且回读新增对话记录
+        implementation: resume_task-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao resume-task
+        opencli-verification: pending
+      - name: 打开交互界面
+        slug: open_interactive
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        note: 原生无命令进入 TUI，当前适配器仅登记交互能力
+        previous-tested-time: null
+      - name: 交互式恢复指定会话
+        slug: resume_interactive
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        note: 原生 --resume ID 需要真实终端
+        previous-tested-time: null
+      - name: 交互式选择会话
+        slug: select_session
+        using: false
+        tested-time: null
+        channel: cli
+        risk: low
+        note: 原生裸 --resume 需要真实终端
+        previous-tested-time: null
+  - name: 服务任务
+    slug: service
+    abilities:
+      - name: 查询服务状态
+        slug: service_status
+        using: true
+        tested-time: null
+        channel: cli
+        risk: none
+        verify: 核对官方服务任务状态和原文
+        implementation: service_status-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: doubao service-status
+        opencli-verification: pending
+      - name: 启动后台服务
+        slug: start_service
+        using: true
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 核对账号与启动前状态，执行后读取服务已开启
+        implementation: start_service-v1
+        previous-tested-time: null
+        opencli-command: doubao start-service
+        opencli-verification: pending
+      - name: 停止后台服务
+        slug: stop_service
+        using: true
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 核对账号与运行状态，执行后读取服务已关闭
+        implementation: stop_service-v1
+        previous-tested-time: null
+        opencli-command: doubao stop-service
+        opencli-verification: pending
+commands:
+  - command: doubao version
+    ability: cli_version
+  - command: doubao native-help
+    ability: cli_help
+  - command: doubao whoami
+    ability: whoami
+  - command: doubao maintain-session
+    ability: maintain_session
+  - command: doubao login [--account <用户ID>] [--exec] [--allow-untested]
+    ability: authorize
+  - command: doubao logout --account <用户ID> [--confirm-stop-tasks] [--exec] [--allow-untested]
+    ability: logout
+  - command: doubao list-models
+    ability: list_models
+  - command: doubao list-sessions [--limit <数量> | --all] [--cursor <游标>]
+    ability: list_sessions
+  - command: doubao export-session --session <会话ID>
+    ability: export_session
+  - command: doubao run-task --prompt <提示词> | --prompt-file <文件|-> [--workspace <目录>] [--model <ID或名称>] [--effort <强度>] [--permission-mode <模式>] --account <用户ID> [--timeout <秒>] [--exec] [--allow-untested]
+    ability: run_task
+  - command: doubao resume-task --session <会话ID> --prompt <提示词> | --prompt-file <文件|-> [--workspace <目录>] [--model <ID或名称>] [--effort <强度>] [--permission-mode <模式>] --account <用户ID> [--timeout <秒>] [--exec] [--allow-untested]
+    ability: resume_task
+  - command: doubao service-status
+    ability: service_status
+  - command: doubao start-service --account <用户ID> [--exec] [--allow-untested]
+    ability: start_service
+  - command: doubao stop-service --account <用户ID> [--exec] [--allow-untested]
+    ability: stop_service

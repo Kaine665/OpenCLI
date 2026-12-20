@@ -1,0 +1,193 @@
+version: 2
+platform: hn
+categories:
+  - name: 内容
+    slug: content
+    abilities:
+      - name: 故事列表
+        slug: list_posts
+        using: true
+        tested-time: null
+        channel: api
+        risk: none
+        verify: 按指定榜单的 ID 顺序返回限定数量的条目
+        implementation: list_posts-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: hackernews list-posts
+        opencli-verification: sampled-read
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: top 榜单前 2 条 ID 与现场前后公开 API 顺序一致；其他榜单本轮未复验
+      - name: 条目详情
+        slug: post_detail
+        using: true
+        tested-time: 2026-12-20
+        channel: api
+        risk: none
+        verify: 返回的 id 与请求一致，保留条目原始字段
+        implementation: post_detail-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: hackernews post-detail
+        opencli-verification: read-verified
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 条目 8863 的 ID、类型、作者、标题及创建时间与公开 API 一致
+      - name: 提交故事
+        slug: publish
+        using: false
+        tested-time: null
+        note: 网站登录后提供；本期未分析写入通道
+        risk: high
+        previous-tested-time: null
+      - name: 编辑自己的提交
+        slug: edit_post
+        using: false
+        tested-time: null
+        note: 适用状态和时间限制待核实
+        risk: high
+        previous-tested-time: null
+      - name: 删除自己的提交
+        slug: delete_post
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 隐藏提交
+        slug: hide_post
+        using: false
+        tested-time: null
+        risk: low
+        previous-tested-time: null
+  - name: 评论与互动
+    slug: interaction
+    abilities:
+      - name: 直接子评论列表
+        slug: list_comments
+        using: true
+        tested-time: 2026-12-20
+        channel: api
+        risk: none
+        verify: 按父条目 kids 顺序读取直接子评论
+        implementation: list_comments-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: hackernews list-comments
+        opencli-verification: read-verified
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 条目 8863 的前 2 条评论 ID 与父条目 kids 一致，parent 匹配
+      - name: 完整评论树
+        slug: comment_tree
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 发表评论或回复
+        slug: reply
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 修改评论
+        slug: edit_comment
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 删除评论
+        slug: delete_comment
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 投票
+        slug: vote
+        using: false
+        tested-time: null
+        note: 需本人判断与账号权限
+        risk: mid
+        previous-tested-time: null
+      - name: 举报
+        slug: flag
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 收藏
+        slug: favorite
+        using: false
+        tested-time: null
+        note: 登录态下的具体入口待核实
+        risk: low
+        previous-tested-time: null
+  - name: 账号
+    slug: account
+    abilities:
+      - name: 查询公开用户
+        slug: user_lookup
+        using: true
+        tested-time: 2026-12-20
+        channel: api
+        risk: none
+        verify: 用户名一致，返回公开用户数据
+        implementation: user_lookup-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: hackernews user-lookup
+        opencli-verification: read-verified
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: dhouston 的 ID 与创建时间和独立请求结果一致
+      - name: 用户提交列表
+        slug: user_posts
+        using: false
+        tested-time: null
+        note: user 响应已提供 submitted ID，需要单独的列表读取能力
+        risk: none
+        previous-tested-time: null
+      - name: 查询登录态
+        slug: whoami
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 编辑个人资料
+        slug: edit_profile
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 查询收藏
+        slug: list_favorites
+        using: false
+        tested-time: null
+        note: 入口待核实
+        risk: none
+        previous-tested-time: null
+  - name: 数据与发现
+    slug: data
+    abilities:
+      - name: 最新条目 ID
+        slug: latest_item_id
+        using: false
+        tested-time: null
+        note: 官方 API maxitem 已登记
+        risk: none
+        previous-tested-time: null
+      - name: 变更条目与用户
+        slug: list_updates
+        using: false
+        tested-time: null
+        note: 官方 API updates 已登记
+        risk: none
+        previous-tested-time: null
+      - name: 搜索内容
+        slug: search
+        using: false
+        tested-time: null
+        note: 官网搜索入口及独立搜索服务待调研
+        risk: none
+        previous-tested-time: null
+commands:
+  - command: hn list [--type top|new|best|ask|show|jobs] [--limit 5]
+    ability: list_posts
+  - command: hn detail --id <条目ID>
+    ability: post_detail
+  - command: hn comments --id <条目ID> [--limit 5]
+    ability: list_comments
+  - command: hn user <用户名>
+    ability: user_lookup

@@ -1,0 +1,571 @@
+version: 2
+platform: codex
+categories:
+  - name: 客户端、账号与模型
+    slug: client
+    abilities:
+      - name: 读取独立 CLI 版本
+        slug: cli_version
+        using: true
+        tested-time: 2026-12-20
+        channel: cli
+        risk: none
+        verify: 实际版本与来源登记一致
+        implementation: cli_version-cli-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex cli-version
+        opencli-verification: read-verified
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 独立原生 CLI 版本 0.169.0 与来源登记一致
+      - name: 读取独立 CLI 帮助
+        slug: cli_help
+        using: true
+        tested-time: null
+        channel: cli
+        risk: none
+        verify: 实际原生命令帮助一致
+        implementation: cli_help-cli-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex cli-help
+        opencli-verification: pending
+      - name: 检查独立 CLI 登录状态
+        slug: cli_auth_status
+        using: true
+        tested-time: null
+        channel: cli
+        risk: none
+        verify: 实际 CLI 登录方法和状态一致
+        implementation: cli_auth_status-cli-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex cli-auth-status
+        opencli-verification: observed-read
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 原生 auth status 成功并确认已登录
+      - name: 读取桌面 App Server 版本
+        slug: app_server_version
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 实际桌面版本与来源登记一致
+        implementation: app_server_version-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex app-server-version
+        opencli-verification: pending
+      - name: 读取当前账号
+        slug: whoami
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 核对实际账号身份
+        implementation: whoami-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex whoami
+        opencli-verification: pending
+      - name: 核验持续登录态
+        slug: maintain_session
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: low
+        verify: 真实额度查询成功且账号身份不变
+        effect: read-only
+        implementation: maintain_session-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex maintain-session
+        opencli-verification: pending
+      - name: 读取实时额度
+        slug: rate_limits
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 核对实际账号额度状态
+        implementation: rate_limits-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex rate-limits
+        opencli-verification: pending
+      - name: 列出可用模型
+        slug: list_models
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 模型ID及分页与原生响应一致
+        implementation: list_models-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex list-models
+        opencli-verification: pending
+      - name: 登录 Codex 账号
+        slug: authorize
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 人工明确登录目标并核对真实账号
+        note: 已发现原生登录入口，待按具体授权验证
+        previous-tested-time: null
+      - name: 退出 Codex 账号
+        slug: logout
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 核对目标账号、任务影响和退出结果
+        note: 待受控验收
+        previous-tested-time: null
+  - name: 保存会话与历史
+    slug: threads
+    abilities:
+      - name: 查询会话列表
+        slug: list_threads
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 返回当前账号可见的真实会话和游标
+        implementation: list_threads-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex list-threads
+        opencli-verification: pending
+      - name: 查询指定会话
+        slug: thread_detail
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 指定会话ID及工作区与原生返回一致
+        implementation: thread_detail-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex thread-detail
+        opencli-verification: pending
+      - name: 读取会话多轮记录
+        slug: list_turns
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 目标会话 turn ID 与记录一致
+        implementation: list_turns-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex list-turns
+        opencli-verification: pending
+      - name: 读取会话条目
+        slug: list_items
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 核对指定会话及 turn 的实际工具及消息条目
+        implementation: list_items-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex list-items
+        opencli-verification: pending
+      - name: 查询当前服务已加载会话
+        slug: list_loaded_threads
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 返回指定服务连接的真实已加载会话
+        implementation: list_loaded_threads-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex list-loaded-threads
+        opencli-verification: pending
+      - name: 查询会话排队消息
+        slug: list_queue
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: none
+        verify: 目标会话排队消息及游标一致
+        implementation: list_queue-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex list-queue
+        opencli-verification: pending
+      - name: 重命名会话
+        slug: rename_thread
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 目标ID与实际标题匹配
+        implementation: rename_thread-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex rename-thread
+        opencli-verification: pending
+      - name: 归档会话
+        slug: archive_thread
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 核对当前账号的实际归档状态
+        implementation: archive_thread-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex archive-thread
+        opencli-verification: pending
+      - name: 恢复归档会话
+        slug: unarchive_thread
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 核对当前账号的实际恢复状态
+        implementation: unarchive_thread-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex unarchive-thread
+        opencli-verification: pending
+      - name: 分叉保存会话
+        slug: fork_thread
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 实际新会话ID不同且来源ID与预期一致
+        implementation: fork_thread-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex fork-thread
+        opencli-verification: pending
+      - name: 排队发送消息
+        slug: queue_message
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 回读唯一排队ID与实际消息内容
+        implementation: queue_message-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex queue-message
+        opencli-verification: pending
+      - name: 移除指定排队消息
+        slug: remove_queued_message
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 目标排队ID消失且其他消息保留
+        implementation: remove_queued_message-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex remove-queued-message
+        opencli-verification: pending
+      - name: 永久删除会话
+        slug: delete_thread
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 按指定会话实际核对结果
+        note: 涉及不可逆删除，暂未开放真实删除
+        previous-tested-time: null
+      - name: 全文搜索会话
+        slug: search_threads
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 按指定会话实际核对结果
+        note: 已发现 schema，待分页和匹配验证
+        previous-tested-time: null
+      - name: 修改排队消息
+        slug: edit_queued_message
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 按指定会话实际核对结果
+        note: 待验证队列编辑
+        previous-tested-time: null
+      - name: 调整排队顺序
+        slug: reorder_queue
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 按指定会话实际核对结果
+        note: 待验证顺序和并发
+        previous-tested-time: null
+      - name: 执行指定排队消息
+        slug: start_queued_message
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 按指定会话实际核对结果
+        note: 待共享服务连接及实际执行验证
+        previous-tested-time: null
+      - name: 读取会话元数据
+        slug: list_thread_metadata
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 按指定会话实际核对结果
+        note: 待研究元数据分页
+        previous-tested-time: null
+      - name: 压缩会话上下文
+        slug: compact_thread
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 按指定会话实际核对结果
+        note: 待评估上下文变更与回读
+        previous-tested-time: null
+      - name: 回退会话历史
+        slug: revert_thread
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 按指定会话实际核对结果
+        note: 有历史变更风险，待受控验收
+        previous-tested-time: null
+      - name: 导出会话归档
+        slug: export_thread
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 按指定会话实际核对结果
+        note: 待定义完整分页导出格式
+        previous-tested-time: null
+  - name: 单次任务与会话控制
+    slug: tasks
+    abilities:
+      - name: 执行独立 CLI 单次任务
+        slug: run_task
+        using: true
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 实际 JSONL turn 完成及回复，独立读回持久会话
+        implementation: run_task-cli-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex run-task
+        opencli-verification: dry-run
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 真实 CLI 预览进入 dry-run，未启动模型
+      - name: 通过 CLI 继续保存会话
+        slug: resume_task
+        using: true
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 目标会话 ID 一致及新增 turn 完成
+        implementation: resume_task-cli-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex resume-task
+        opencli-verification: pending
+      - name: 通过 CLI 分叉并执行任务
+        slug: fork_task
+        using: true
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 新会话ID不同且任务完成
+        implementation: fork_task-cli-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex fork-task
+        opencli-verification: pending
+      - name: 通过 App Server 新建会话并执行首轮
+        slug: start_thread
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 返回真实会话及turn ID，回读本轮输入与回复
+        implementation: start_thread-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex start-thread
+        opencli-verification: pending
+      - name: 通过 App Server 向保存会话发送消息
+        slug: send_message
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 指定会话 ID、turn 完成及本轮实际消息回读一致
+        implementation: send_message-app-server-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: codex send-message
+        opencli-verification: pending
+      - name: 实时调整进行中的任务
+        slug: steer_turn
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 实际活动 turn 和新增指令匹配
+        note: 要求共享 proxy；本机当前连接失败，真实验收阻塞
+        implementation: steer_turn-app-server-v1
+        previous-tested-time: null
+        opencli-command: codex steer-turn
+        opencli-verification: pending
+      - name: 中断进行中的任务
+        slug: interrupt_turn
+        using: true
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 指定活动 turn 实际变为 interrupted
+        note: 要求共享 proxy；本机当前连接失败，真实验收阻塞
+        implementation: interrupt_turn-app-server-v1
+        previous-tested-time: null
+        opencli-command: codex interrupt-turn
+        opencli-verification: pending
+      - name: 持续订阅实时事件
+        slug: watch_turn
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 待共享活动会话连接测试
+        previous-tested-time: null
+      - name: 打开交互 CLI
+        slug: open_interactive
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 需终端交互
+        previous-tested-time: null
+      - name: 交互式恢复会话
+        slug: resume_interactive
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 需终端交互
+        previous-tested-time: null
+      - name: 代码评审
+        slug: review_code
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 待业务目标定义
+        previous-tested-time: null
+      - name: 应用云端或Agent差异
+        slug: apply_diff
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 涉及修改本地文件，待验收
+        previous-tested-time: null
+      - name: 查询 Codex Cloud 任务
+        slug: list_cloud_tasks
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 待云端权限研究
+        previous-tested-time: null
+      - name: 管理 MCP 连接
+        slug: manage_mcp
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 待按连接及权限细分
+        previous-tested-time: null
+      - name: 管理插件
+        slug: manage_plugins
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 待按插件及权限细分
+        previous-tested-time: null
+      - name: 诊断客户端
+        slug: diagnose_client
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 待结构化输出研究
+        previous-tested-time: null
+      - name: 更新独立 CLI
+        slug: update_client
+        using: false
+        tested-time: null
+        channel: cli
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 需明确版本与用户授权
+        previous-tested-time: null
+      - name: 管理会话目标
+        slug: manage_goals
+        using: false
+        tested-time: null
+        channel: app-server
+        risk: high
+        verify: 依据实际状态及目标逐项验收
+        note: 待定义设置与清除目标的危险操作验证
+        previous-tested-time: null
+commands:
+  - command: codex cli-version
+    ability: cli_version
+  - command: codex cli-help
+    ability: cli_help
+  - command: codex cli-auth-status
+    ability: cli_auth_status
+  - command: codex server-version
+    ability: app_server_version
+  - command: codex whoami [--transport stdio|proxy] [--socket <路径>]
+    ability: whoami
+  - command: codex maintain-session [--transport stdio|proxy] [--socket <路径>]
+    ability: maintain_session
+  - command: codex rate-limits [--transport stdio|proxy] [--socket <路径>]
+    ability: rate_limits
+  - command: codex list-models [--limit <数量>] [--cursor <游标>] [--transport stdio|proxy] [--socket <路径>]
+    ability: list_models
+  - command: codex list-threads [--limit <数量>] [--cursor <游标>] [--archived] [--search <词>] [--cwd <目录>] [--transport stdio|proxy] [--socket <路径>]
+    ability: list_threads
+  - command: codex thread-detail --thread <UUID> [--transport stdio|proxy] [--socket <路径>]
+    ability: thread_detail
+  - command: codex list-turns --thread <UUID> [--limit <数量>] [--cursor <游标>] [--transport stdio|proxy] [--socket <路径>]
+    ability: list_turns
+  - command: codex list-items --thread <UUID> [--turn <UUID>] [--limit <数量>] [--cursor <游标>] [--transport stdio|proxy] [--socket <路径>]
+    ability: list_items
+  - command: codex loaded-threads [--limit <数量>] [--cursor <游标>] [--transport stdio|proxy] [--socket <路径>]
+    ability: list_loaded_threads
+  - command: codex list-queue --thread <UUID> [--limit <数量>] [--cursor <游标>] [--transport stdio|proxy] [--socket <路径>]
+    ability: list_queue
+  - command: codex rename-thread --thread <UUID> --name <标题> --account <用户ID或邮箱> [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: rename_thread
+  - command: codex archive-thread --thread <UUID> [--confirm-idle] --account <用户ID或邮箱> [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: archive_thread
+  - command: codex unarchive-thread --thread <UUID> --account <用户ID或邮箱> [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: unarchive_thread
+  - command: codex fork-thread --thread <UUID> [--confirm-idle] --account <用户ID或邮箱> [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: fork_thread
+  - command: codex queue-message --thread <UUID> --prompt <文本> | --prompt-file <路径> --account <用户ID或邮箱> [--expect-model <模型ID>] [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: queue_message
+  - command: codex remove-queued-message --thread <UUID> --queue-id <ID> --account <用户ID或邮箱> [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: remove_queued_message
+  - command: codex run-task --prompt <文本> | --prompt-file <路径> [--workspace <目录>] [--model <ID>] [--sandbox <模式>] [--timeout <秒>] [--exec] [--allow-untested]
+    ability: run_task
+  - command: codex resume-task --thread <UUID> [--confirm-idle] --prompt <文本> | --prompt-file <路径> [--workspace <目录>] [--model <ID>] [--sandbox <模式>] [--timeout <秒>] [--exec] [--allow-untested]
+    ability: resume_task
+  - command: codex fork-task --thread <UUID> --prompt <文本> | --prompt-file <路径> [--workspace <目录>] [--model <ID>] [--sandbox <模式>] [--timeout <秒>] [--exec] [--allow-untested]
+    ability: fork_task
+  - command: codex start-thread --prompt <文本> | --prompt-file <路径> [--workspace <目录>] [--model <ID>] [--sandbox <模式>] [--timeout <秒>] --account <用户ID或邮箱> [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: start_thread
+  - command: codex send-message --thread <UUID> [--confirm-idle] --prompt <文本> | --prompt-file <路径> [--workspace <目录>] [--model <ID>] [--sandbox <模式>] [--timeout <秒>] --account <用户ID或邮箱> [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: send_message
+  - command: codex steer-turn --thread <UUID> --turn <UUID> --prompt <文本> --account <用户ID或邮箱> [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: steer_turn
+  - command: codex interrupt-turn --thread <UUID> --turn <UUID> --account <用户ID或邮箱> [--exec] [--allow-untested] [--transport stdio|proxy] [--socket <路径>]
+    ability: interrupt_turn

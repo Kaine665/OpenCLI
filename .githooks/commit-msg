@@ -1,0 +1,24 @@
+#!/bin/sh
+
+trailers=$(git interpret-trailers --parse "$1") || exit 1
+missing=""
+
+for field in Client Model Changes Reason; do
+    if ! printf '%s\n' "$trailers" | awk -v field="$field" '
+        BEGIN { count = 0 }
+        index($0, field ":") == 1 {
+            value = substr($0, length(field) + 2)
+            gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
+            if (length(value) > 0) count++
+        }
+        END { exit(count == 1 ? 0 : 1) }
+    '; then
+        missing="$missing $field"
+    fi
+done
+
+if [ -n "$missing" ]; then
+    printf '\n提交需要以下非空且唯一的记录字段：%s\n' "$missing" >&2
+    printf '请在提交说明末尾空行后写入 Client:、Model:、Changes:、Reason:。\n' >&2
+    exit 1
+fi

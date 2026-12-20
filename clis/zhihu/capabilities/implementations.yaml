@@ -1,0 +1,334 @@
+sources:
+  migration-base:
+    type: local-source
+    name: Previous local adapter / zhihu
+    location: previous local adapter source
+    version: 0.1.0
+    commit: null
+    note: 迁移自工作区已有代码；源目录未提供 Git 版本，以各能力文件 SHA-256 标识迁入内容。
+  cdp:
+    type: api
+    name: Chrome DevTools Protocol
+    version: null
+    documentation: https://chromedevtools.github.io/devtools-protocol/
+  zhihu-cli:
+    type: open-source
+    repository: https://github.com/NNNNzs/zhihu-cli
+    version: null
+    commit: null
+    license: AGPL-3.0
+    note: 历史文档记录仅作写接口及参数参考。
+  zhihu-mcp:
+    type: open-source
+    repository: https://github.com/douyh123/zhihu-mcp
+    version: null
+    commit: null
+    note: 历史文档记录作页面选择器和操作流程参考。
+  zhihu-web:
+    type: api
+    name: 知乎网站接口
+    version: null
+    base: https://www.zhihu.com
+    note: 使用 /api/v4 及实际记录的其他路径。
+  browser-launcher:
+    type: local-source
+    name: MarketingAutomation Browser launch.ps1
+    location: "%LOCALAPPDATA%/MarketingAutomation/Browser/launch.ps1"
+    version: null
+    commit: null
+    note: 复用既有专用浏览器启动器及对应用户数据目录。
+  session-maintenance-core:
+    type: local-source
+    name: 本项目的会话维护实现
+    path: core/session.mjs
+    version: v1
+  write-validation-v1:
+    type: local-source
+    name: UPA 危险操作前置与回读加固
+    path: core/write-result.mjs
+    version: v1
+implementations:
+  where-v1:
+    ability: where
+    file: abilities/where.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器连接和调试端口查询
+    migration-sha256: 9afa4b597b7ba3f93234db6c94e058d40988af6e59d75d09f2177a7d4b69c537
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 585f20a0865b7bbaeb63dc31ed504e1ac18ef1e9a57b39e1188a02f5f1682a8f
+    previous-tested-verification-fingerprint: 1c4dcffcd1e11bcf9f938ef82dba5a0662b67355e14c411e32867f26be151a99
+    previous-fingerprint-basis: real-read
+  whoami-v1:
+    ability: whoami
+    file: abilities/whoami.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+    migration-sha256: 6b18ff4aee09e2e5327b4be61a870d22243d1640550b64b9763fe39062cfb793
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 5a35af0484916da2861eceba1040c08f1a46cfca00312ae671e5445bd36c88f2
+    previous-tested-verification-fingerprint: e53ee620ae0b9e491536437cd4beaa82c53819dfd824ec6e52b93dc3a5272385
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 实际登录身份与本机登记账号 ID 一致
+  list_answers-v1:
+    ability: list_answers
+    file: abilities/list_answers.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+    migration-sha256: 42c97ae6a74e096eb010e159940311025cb55016e8fd301a5f13de4c55586096
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 791335c4c149455e11700cb8b15950919fcf42288739a42b2e8dd21b108f2a41
+    previous-tested-verification-fingerprint: 12cf3c1f8486da194525c3ce4394d5329e0be8ca397dc612c272e9fae74e3d7b
+    previous-fingerprint-basis: real-read
+  save_answer_draft-v1:
+    ability: save_answer_draft
+    file: abilities/save_answer_draft.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+      - ref: zhihu-cli
+        purpose: 写接口与参数参考
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 476b439f5257caa2126aa2361f9d59702b1748ba991e76e21345a836be717dd1
+    tested-time: null
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  publish_answer-v1:
+    ability: publish_answer
+    file: abilities/publish_answer.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+      - ref: zhihu-cli
+        purpose: 写接口与参数参考
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 5eb84d0baccdaf7ea354908d5e14f3ac79000f61c283c1d0a3682f9f56b51fbb
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 3be7df8de0180dbe331eeb617a3687610f43a91e6fbf7b19d4c45ce76ad892be
+    dry-run-verification-fingerprint: 201c6c19285c7eb2841cd75b9e03cc40f33562bd0d79c1261e9b45033fe5322b
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    previous-tested-time: null
+  edit_answer-v1:
+    ability: edit_answer
+    file: abilities/edit_answer.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+      - ref: zhihu-cli
+        purpose: 写接口与参数参考
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 33bbc9a348fa47e4079f858c66be9296d250ca54803fe4c8ab3fd46c21184c17
+    tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    previous-tested-time: null
+  delete_answer-v1:
+    ability: delete_answer
+    file: abilities/delete_answer.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+      - ref: zhihu-cli
+        purpose: 写接口与参数参考
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: ce72e24cfa95d53fc2b8fc1e562459fb2c8d524d5e0a2e73887ec95557133266
+    tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    previous-tested-time: null
+  list_articles-v1:
+    ability: list_articles
+    file: abilities/list_articles.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+    migration-sha256: 0c7b18fe7eb28f00c854f41f6cf56ea49c4ce73e1bc322b2a601aea514f58571
+    tested-time: null
+    previous-tested-time: 2026-12-06
+    previous-tested-fingerprint: d8aa6e888a69afde1c52fbf73ac28b891f1e5a23ded5c008d7c680c2319e066a
+    previous-fingerprint-basis: historical-baseline
+  save_article_draft-v1:
+    ability: save_article_draft
+    file: abilities/save_article_draft.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+      - ref: zhihu-cli
+        purpose: 写接口与参数参考
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: cf05cec7c29aa069a6f8e08d79c36c6bb19c3faa72761233a16444251c2e405d
+    tested-time: null
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  publish_article-v1:
+    ability: publish_article
+    file: abilities/publish_article.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+      - ref: zhihu-cli
+        purpose: 写接口与参数参考
+        mode: reference
+      - ref: zhihu-mcp
+        purpose: 平台操作流程参考（历史文档）
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 2aa0082db7693938266c1fadc7e7430bae1529fa03f66d5f4a1ada6be93ea8cf
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: d5d24f0492f3f611422c64afa35a40aacac3698f85c647942efd1de9fa56106e
+    dry-run-verification-fingerprint: 87f6500f2704ca625491954bc993ce3ea8999892ab65f1e7b1b06e462873c14d
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    previous-tested-time: null
+  edit_article-v1:
+    ability: edit_article
+    file: abilities/edit_article.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+      - ref: zhihu-cli
+        purpose: 写接口与参数参考
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: ab91665d85998616e85b1613da9bbfa37f2e165247f6407c02542a0444c90aac
+    tested-time: null
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  delete_article-v1:
+    ability: delete_article
+    file: abilities/delete_article.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+      - ref: zhihu-cli
+        purpose: 写接口与参数参考
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 51e35b10a3fe97e0c674cab5440f09d56a2ed0402e440b53df3454bd477f32e0
+    tested-time: null
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  list_comments-v1:
+    ability: list_comments
+    file: abilities/list_comments.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+    migration-sha256: 7e5f56e99052f96c6e71c6d1cddbfcaae62368fde8bdeb6421eea378dcc0fe90
+    tested-time: null
+    previous-tested-time: 2026-12-06
+    previous-tested-fingerprint: a9962376aebaeecd3ca2daace0c040b830f91f07f03a1008a0216b8bfb4efb22
+    previous-fingerprint-basis: historical-baseline
+  item_stats-v1:
+    ability: item_stats
+    file: abilities/item_stats.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: zhihu-web
+        purpose: 页面内同源接口及实际操作
+    migration-sha256: a341662b8ea4264f0258c87e5ff6a5c44c3a8023a97a6d2e30dbd9986d5fab30
+    tested-time: null
+    previous-tested-time: 2026-12-06
+    previous-tested-fingerprint: 46facc8caae5022397716f0b3d20c7e7c8f89ba52fbfc9faa46ab496ccc4fa6c
+    previous-fingerprint-basis: historical-baseline
+  maintain_session-v1:
+    ability: maintain_session
+    file: abilities/maintain_session.mjs
+    sources:
+      - ref: browser-launcher
+        purpose: 确认专用 profile 归属并在需要时启动 Chrome
+      - ref: migration-base
+        purpose: 复用该平台已有 whoami 登录态核验
+        path: abilities/whoami.mjs
+      - ref: session-maintenance-core
+        purpose: 统一的 profile 归属检查、启动决策与账号状态核验
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: ece2ebbefa7f4548cd2771339ae1e54f74332c33b5902ac050f674df4bb71530
+    previous-fingerprint-basis: real-read

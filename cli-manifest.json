@@ -5226,6 +5226,37 @@
     "sourceFile": "brave/search.js"
   },
   {
+    "site": "browser-profile",
+    "name": "ensure",
+    "description": "Check or explicitly start a registered dedicated Chrome profile",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "profile",
+        "type": "string",
+        "required": true,
+        "valueRequired": true,
+        "help": "",
+        "choices": [
+          "Store",
+          "Overseas",
+          "Publish"
+        ]
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Start the configured profile when stopped"
+      }
+    ],
+    "type": "js",
+    "modulePath": "browser-profile/ensure.js",
+    "sourceFile": "browser-profile/ensure.js"
+  },
+  {
     "site": "chaoxing",
     "name": "assignments",
     "description": "学习通作业列表",
@@ -6184,6 +6215,491 @@
     "sourceFile": "chess/stats.js"
   },
   {
+    "site": "chrome-store",
+    "name": "cancel",
+    "description": "取消提交 (migrated; cancel)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/cancel.js",
+    "sourceFile": "chrome-store/cancel.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "deploy",
+    "description": "灰度百分比 (migrated; deploy)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "percent",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --percent"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/deploy.js",
+    "sourceFile": "chrome-store/deploy.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "list-items",
+    "description": "条目列表 (migrated; list_items)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "chrome-store/list-items.js",
+    "sourceFile": "chrome-store/list-items.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "listing-read",
+    "description": "商品详情 (migrated; listing_read)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "channel",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/listing-read.js",
+    "sourceFile": "chrome-store/listing-read.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "maintain-api-auth",
+    "description": "维持与核验 API 授权 (migrated; maintain_api_auth)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/maintain-api-auth.js",
+    "sourceFile": "chrome-store/maintain-api-auth.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "maintain-session",
+    "description": "维持与核验登录态 (migrated; maintain_session)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "check",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --check"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/maintain-session.js",
+    "sourceFile": "chrome-store/maintain-session.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "metrics",
+    "description": "指标 (migrated; metrics)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "set",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --set"
+      },
+      {
+        "name": "days",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --days"
+      },
+      {
+        "name": "dimension",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --dimension"
+      },
+      {
+        "name": "channel",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/metrics.js",
+    "sourceFile": "chrome-store/metrics.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "package-info",
+    "description": "文件包 (migrated; package_info)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "channel",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/package-info.js",
+    "sourceFile": "chrome-store/package-info.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "publish",
+    "description": "提交审核 (migrated; publish)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "staged",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --staged"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/publish.js",
+    "sourceFile": "chrome-store/publish.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "ratings",
+    "description": "评分 (migrated; ratings)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "channel",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/ratings.js",
+    "sourceFile": "chrome-store/ratings.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "reviews",
+    "description": "评论 (migrated; reviews)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "star",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --star"
+      },
+      {
+        "name": "channel",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/reviews.js",
+    "sourceFile": "chrome-store/reviews.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "rollback",
+    "description": "回滚版本 (migrated; rollback)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --version"
+      },
+      {
+        "name": "new-version",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --new-version"
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --reason"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/rollback.js",
+    "sourceFile": "chrome-store/rollback.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "status",
+    "description": "审核与发布状态 (migrated; status)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "channel",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/status.js",
+    "sourceFile": "chrome-store/status.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "upload",
+    "description": "上传文件包 (migrated; upload)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "item",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --item"
+      },
+      {
+        "name": "zip",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --zip"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "chrome-store/upload.js",
+    "sourceFile": "chrome-store/upload.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "where",
+    "description": "查连接 (migrated; where)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "chrome-store/where.js",
+    "sourceFile": "chrome-store/where.js"
+  },
+  {
+    "site": "chrome-store",
+    "name": "whoami",
+    "description": "查登录态与账号概况 (migrated; whoami)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "chrome-store/whoami.js",
+    "sourceFile": "chrome-store/whoami.js"
+  },
+  {
     "site": "claude",
     "name": "ask",
     "description": "Send a prompt to Claude and get the response",
@@ -6487,6 +7003,1370 @@
     "modulePath": "cnki/search.js",
     "sourceFile": "cnki/search.js",
     "navigateBefore": false
+  },
+  {
+    "site": "codex",
+    "name": "app-server-version",
+    "description": "读取桌面 App Server 版本 (migrated; app_server_version)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "codex/app-server-version.js",
+    "sourceFile": "codex/app-server-version.js"
+  },
+  {
+    "site": "codex",
+    "name": "archive-thread",
+    "description": "归档会话 (migrated; archive_thread)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "confirm-idle",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --confirm-idle"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/archive-thread.js",
+    "sourceFile": "codex/archive-thread.js"
+  },
+  {
+    "site": "codex",
+    "name": "cli-auth-status",
+    "description": "检查独立 CLI 登录状态 (migrated; cli_auth_status)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "codex/cli-auth-status.js",
+    "sourceFile": "codex/cli-auth-status.js"
+  },
+  {
+    "site": "codex",
+    "name": "cli-help",
+    "description": "读取独立 CLI 帮助 (migrated; cli_help)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "codex/cli-help.js",
+    "sourceFile": "codex/cli-help.js"
+  },
+  {
+    "site": "codex",
+    "name": "cli-version",
+    "description": "读取独立 CLI 版本 (migrated; cli_version)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "codex/cli-version.js",
+    "sourceFile": "codex/cli-version.js"
+  },
+  {
+    "site": "codex",
+    "name": "fork-task",
+    "description": "通过 CLI 分叉并执行任务 (migrated; fork_task)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt"
+      },
+      {
+        "name": "prompt-file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt-file"
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --workspace"
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --model"
+      },
+      {
+        "name": "sandbox",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --sandbox"
+      },
+      {
+        "name": "timeout",
+        "type": "string",
+        "default": "300",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --timeout"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/fork-task.js",
+    "sourceFile": "codex/fork-task.js"
+  },
+  {
+    "site": "codex",
+    "name": "fork-thread",
+    "description": "分叉保存会话 (migrated; fork_thread)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "confirm-idle",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --confirm-idle"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/fork-thread.js",
+    "sourceFile": "codex/fork-thread.js"
+  },
+  {
+    "site": "codex",
+    "name": "interrupt-turn",
+    "description": "中断进行中的任务 (migrated; interrupt_turn)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "turn",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --turn"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/interrupt-turn.js",
+    "sourceFile": "codex/interrupt-turn.js"
+  },
+  {
+    "site": "codex",
+    "name": "list-items",
+    "description": "读取会话条目 (migrated; list_items)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "turn",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --turn"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cursor"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/list-items.js",
+    "sourceFile": "codex/list-items.js"
+  },
+  {
+    "site": "codex",
+    "name": "list-loaded-threads",
+    "description": "查询当前服务已加载会话 (migrated; list_loaded_threads)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cursor"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/list-loaded-threads.js",
+    "sourceFile": "codex/list-loaded-threads.js"
+  },
+  {
+    "site": "codex",
+    "name": "list-models",
+    "description": "列出可用模型 (migrated; list_models)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cursor"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/list-models.js",
+    "sourceFile": "codex/list-models.js"
+  },
+  {
+    "site": "codex",
+    "name": "list-queue",
+    "description": "查询会话排队消息 (migrated; list_queue)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cursor"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/list-queue.js",
+    "sourceFile": "codex/list-queue.js"
+  },
+  {
+    "site": "codex",
+    "name": "list-threads",
+    "description": "查询会话列表 (migrated; list_threads)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cursor"
+      },
+      {
+        "name": "archived",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --archived"
+      },
+      {
+        "name": "search",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --search"
+      },
+      {
+        "name": "cwd",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cwd"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/list-threads.js",
+    "sourceFile": "codex/list-threads.js"
+  },
+  {
+    "site": "codex",
+    "name": "list-turns",
+    "description": "读取会话多轮记录 (migrated; list_turns)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cursor"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/list-turns.js",
+    "sourceFile": "codex/list-turns.js"
+  },
+  {
+    "site": "codex",
+    "name": "maintain-session",
+    "description": "核验持续登录态 (migrated; maintain_session)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/maintain-session.js",
+    "sourceFile": "codex/maintain-session.js"
+  },
+  {
+    "site": "codex",
+    "name": "queue-message",
+    "description": "排队发送消息 (migrated; queue_message)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt"
+      },
+      {
+        "name": "prompt-file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt-file"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "expect-model",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --expect-model"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/queue-message.js",
+    "sourceFile": "codex/queue-message.js"
+  },
+  {
+    "site": "codex",
+    "name": "rate-limits",
+    "description": "读取实时额度 (migrated; rate_limits)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/rate-limits.js",
+    "sourceFile": "codex/rate-limits.js"
+  },
+  {
+    "site": "codex",
+    "name": "remove-queued-message",
+    "description": "移除指定排队消息 (migrated; remove_queued_message)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "queue-id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --queue-id"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/remove-queued-message.js",
+    "sourceFile": "codex/remove-queued-message.js"
+  },
+  {
+    "site": "codex",
+    "name": "rename-thread",
+    "description": "重命名会话 (migrated; rename_thread)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --name"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/rename-thread.js",
+    "sourceFile": "codex/rename-thread.js"
+  },
+  {
+    "site": "codex",
+    "name": "resume-task",
+    "description": "通过 CLI 继续保存会话 (migrated; resume_task)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "confirm-idle",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --confirm-idle"
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt"
+      },
+      {
+        "name": "prompt-file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt-file"
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --workspace"
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --model"
+      },
+      {
+        "name": "sandbox",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --sandbox"
+      },
+      {
+        "name": "timeout",
+        "type": "string",
+        "default": "300",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --timeout"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/resume-task.js",
+    "sourceFile": "codex/resume-task.js"
+  },
+  {
+    "site": "codex",
+    "name": "run-task",
+    "description": "执行独立 CLI 单次任务 (migrated; run_task)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt"
+      },
+      {
+        "name": "prompt-file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt-file"
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --workspace"
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --model"
+      },
+      {
+        "name": "sandbox",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --sandbox"
+      },
+      {
+        "name": "timeout",
+        "type": "string",
+        "default": "300",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --timeout"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/run-task.js",
+    "sourceFile": "codex/run-task.js"
+  },
+  {
+    "site": "codex",
+    "name": "send-message",
+    "description": "通过 App Server 向保存会话发送消息 (migrated; send_message)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "confirm-idle",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --confirm-idle"
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt"
+      },
+      {
+        "name": "prompt-file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt-file"
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --workspace"
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --model"
+      },
+      {
+        "name": "sandbox",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --sandbox"
+      },
+      {
+        "name": "timeout",
+        "type": "string",
+        "default": "300",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --timeout"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/send-message.js",
+    "sourceFile": "codex/send-message.js"
+  },
+  {
+    "site": "codex",
+    "name": "start-thread",
+    "description": "通过 App Server 新建会话并执行首轮 (migrated; start_thread)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt"
+      },
+      {
+        "name": "prompt-file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt-file"
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --workspace"
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --model"
+      },
+      {
+        "name": "sandbox",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --sandbox"
+      },
+      {
+        "name": "timeout",
+        "type": "string",
+        "default": "300",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --timeout"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/start-thread.js",
+    "sourceFile": "codex/start-thread.js"
+  },
+  {
+    "site": "codex",
+    "name": "steer-turn",
+    "description": "实时调整进行中的任务 (migrated; steer_turn)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "turn",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --turn"
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/steer-turn.js",
+    "sourceFile": "codex/steer-turn.js"
+  },
+  {
+    "site": "codex",
+    "name": "thread-detail",
+    "description": "查询指定会话 (migrated; thread_detail)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/thread-detail.js",
+    "sourceFile": "codex/thread-detail.js"
+  },
+  {
+    "site": "codex",
+    "name": "unarchive-thread",
+    "description": "恢复归档会话 (migrated; unarchive_thread)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "thread",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --thread"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/unarchive-thread.js",
+    "sourceFile": "codex/unarchive-thread.js"
+  },
+  {
+    "site": "codex",
+    "name": "whoami",
+    "description": "读取当前账号 (migrated; whoami)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "transport",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --transport"
+      },
+      {
+        "name": "socket",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --socket"
+      }
+    ],
+    "type": "js",
+    "modulePath": "codex/whoami.js",
+    "sourceFile": "codex/whoami.js"
   },
   {
     "site": "coingecko",
@@ -9578,6 +11458,62 @@
   },
   {
     "site": "doubao",
+    "name": "authorize",
+    "description": "人工登录授权 (migrated; authorize)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "doubao/authorize.js",
+    "sourceFile": "doubao/authorize.js"
+  },
+  {
+    "site": "doubao",
+    "name": "cli-help",
+    "description": "查看原生命令帮助 (migrated; cli_help)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "doubao/cli-help.js",
+    "sourceFile": "doubao/cli-help.js"
+  },
+  {
+    "site": "doubao",
+    "name": "cli-version",
+    "description": "查询客户端版本 (migrated; cli_version)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "doubao/cli-version.js",
+    "sourceFile": "doubao/cli-version.js"
+  },
+  {
+    "site": "doubao",
     "name": "detail",
     "description": "Read a specific Doubao conversation by ID",
     "access": "read",
@@ -9602,6 +11538,26 @@
     "sourceFile": "doubao/detail.js",
     "navigateBefore": false,
     "siteSession": "persistent"
+  },
+  {
+    "site": "doubao",
+    "name": "export-session",
+    "description": "导出指定会话历史 (migrated; export_session)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "session",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --session"
+      }
+    ],
+    "type": "js",
+    "modulePath": "doubao/export-session.js",
+    "sourceFile": "doubao/export-session.js"
   },
   {
     "site": "doubao",
@@ -9634,6 +11590,51 @@
   },
   {
     "site": "doubao",
+    "name": "list-models",
+    "description": "列出可用模型 (migrated; list_models)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "doubao/list-models.js",
+    "sourceFile": "doubao/list-models.js"
+  },
+  {
+    "site": "doubao",
+    "name": "list-sessions",
+    "description": "列出未归档会话 (migrated; list_sessions)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "all",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --all"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cursor"
+      }
+    ],
+    "type": "js",
+    "modulePath": "doubao/list-sessions.js",
+    "sourceFile": "doubao/list-sessions.js"
+  },
+  {
+    "site": "doubao",
     "name": "login",
     "description": "Open doubao login and wait until the browser session is authenticated",
     "access": "write",
@@ -9662,6 +11663,56 @@
     "navigateBefore": false,
     "siteSession": "persistent",
     "defaultWindowMode": "foreground"
+  },
+  {
+    "site": "doubao",
+    "name": "logout",
+    "description": "退出账号 (migrated; logout)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "confirm-stop-tasks",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --confirm-stop-tasks"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "doubao/logout.js",
+    "sourceFile": "doubao/logout.js"
+  },
+  {
+    "site": "doubao",
+    "name": "maintain-session",
+    "description": "检查持续登录态 (migrated; maintain_session)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "doubao/maintain-session.js",
+    "sourceFile": "doubao/maintain-session.js"
   },
   {
     "site": "doubao",
@@ -9771,6 +11822,177 @@
   },
   {
     "site": "doubao",
+    "name": "resume-task",
+    "description": "继续指定会话任务 (migrated; resume_task)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "session",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --session"
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt"
+      },
+      {
+        "name": "prompt-file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt-file"
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --workspace"
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --model"
+      },
+      {
+        "name": "effort",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --effort"
+      },
+      {
+        "name": "permission-mode",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --permission-mode"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "timeout",
+        "type": "string",
+        "default": "900",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --timeout"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "doubao/resume-task.js",
+    "sourceFile": "doubao/resume-task.js"
+  },
+  {
+    "site": "doubao",
+    "name": "run-task",
+    "description": "执行单次任务 (migrated; run_task)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt"
+      },
+      {
+        "name": "prompt-file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --prompt-file"
+      },
+      {
+        "name": "workspace",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --workspace"
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --model"
+      },
+      {
+        "name": "effort",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --effort"
+      },
+      {
+        "name": "permission-mode",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --permission-mode"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "timeout",
+        "type": "string",
+        "default": "900",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --timeout"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "doubao/run-task.js",
+    "sourceFile": "doubao/run-task.js"
+  },
+  {
+    "site": "doubao",
     "name": "send",
     "description": "Send a message to Doubao web chat",
     "access": "write",
@@ -9800,6 +12022,50 @@
   },
   {
     "site": "doubao",
+    "name": "service-status",
+    "description": "查询服务状态 (migrated; service_status)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "doubao/service-status.js",
+    "sourceFile": "doubao/service-status.js"
+  },
+  {
+    "site": "doubao",
+    "name": "start-service",
+    "description": "启动后台服务 (migrated; start_service)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "doubao/start-service.js",
+    "sourceFile": "doubao/start-service.js"
+  },
+  {
+    "site": "doubao",
     "name": "status",
     "description": "Check Doubao chat page availability and login state",
     "access": "read",
@@ -9818,6 +12084,50 @@
     "sourceFile": "doubao/status.js",
     "navigateBefore": false,
     "siteSession": "persistent"
+  },
+  {
+    "site": "doubao",
+    "name": "stop-service",
+    "description": "停止后台服务 (migrated; stop_service)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "doubao/stop-service.js",
+    "sourceFile": "doubao/stop-service.js"
+  },
+  {
+    "site": "doubao",
+    "name": "upa-whoami",
+    "description": "查询账号身份 (migrated; whoami)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "doubao/upa-whoami.js",
+    "sourceFile": "doubao/upa-whoami.js"
   },
   {
     "site": "doubao",
@@ -14904,6 +17214,60 @@
   },
   {
     "site": "hackernews",
+    "name": "list-comments",
+    "description": "直接子评论列表 (migrated; list_comments)",
+    "access": "read",
+    "strategy": "public",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      }
+    ],
+    "type": "js",
+    "modulePath": "hackernews/list-comments.js",
+    "sourceFile": "hackernews/list-comments.js"
+  },
+  {
+    "site": "hackernews",
+    "name": "list-posts",
+    "description": "故事列表 (migrated; list_posts)",
+    "access": "read",
+    "strategy": "public",
+    "browser": false,
+    "args": [
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --type"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      }
+    ],
+    "type": "js",
+    "modulePath": "hackernews/list-posts.js",
+    "sourceFile": "hackernews/list-posts.js"
+  },
+  {
+    "site": "hackernews",
     "name": "new",
     "description": "Hacker News newest stories",
     "access": "read",
@@ -14931,6 +17295,26 @@
     "type": "js",
     "modulePath": "hackernews/new.js",
     "sourceFile": "hackernews/new.js"
+  },
+  {
+    "site": "hackernews",
+    "name": "post-detail",
+    "description": "条目详情 (migrated; post_detail)",
+    "access": "read",
+    "strategy": "public",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      }
+    ],
+    "type": "js",
+    "modulePath": "hackernews/post-detail.js",
+    "sourceFile": "hackernews/post-detail.js"
   },
   {
     "site": "hackernews",
@@ -15121,6 +17505,26 @@
     "type": "js",
     "modulePath": "hackernews/user.js",
     "sourceFile": "hackernews/user.js"
+  },
+  {
+    "site": "hackernews",
+    "name": "user-lookup",
+    "description": "查询公开用户 (migrated; user_lookup)",
+    "access": "read",
+    "strategy": "public",
+    "browser": false,
+    "args": [
+      {
+        "name": "user",
+        "type": "string",
+        "required": true,
+        "positional": true,
+        "help": "Username or user identifier"
+      }
+    ],
+    "type": "js",
+    "modulePath": "hackernews/user-lookup.js",
+    "sourceFile": "hackernews/user-lookup.js"
   },
   {
     "site": "hf",
@@ -36751,6 +39155,18 @@
   },
   {
     "site": "twitter",
+    "name": "account-stats",
+    "description": "账号数据 (migrated; account_stats)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "twitter/account-stats.js",
+    "sourceFile": "twitter/account-stats.js"
+  },
+  {
+    "site": "twitter",
     "name": "article",
     "description": "Fetch a Twitter Article (long-form content) and export as Markdown",
     "access": "read",
@@ -37038,6 +39454,38 @@
     "modulePath": "twitter/delete.js",
     "sourceFile": "twitter/delete.js",
     "navigateBefore": true
+  },
+  {
+    "site": "twitter",
+    "name": "delete-post",
+    "description": "删除推文 (migrated; delete_post)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/delete-post.js",
+    "sourceFile": "twitter/delete-post.js"
   },
   {
     "site": "twitter",
@@ -37598,6 +40046,26 @@
   },
   {
     "site": "twitter",
+    "name": "list-posts",
+    "description": "查看我的推文 (migrated; list_posts)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/list-posts.js",
+    "sourceFile": "twitter/list-posts.js"
+  },
+  {
+    "site": "twitter",
     "name": "list-remove",
     "description": "Remove a user from a Twitter/X list you own (toggles via UI; no-op if not currently a member)",
     "access": "write",
@@ -37807,6 +40275,37 @@
   },
   {
     "site": "twitter",
+    "name": "maintain-session",
+    "description": "维持与核验登录态 (migrated; maintain_session)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "check",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --check"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/maintain-session.js",
+    "sourceFile": "twitter/maintain-session.js"
+  },
+  {
+    "site": "twitter",
     "name": "mute-word",
     "description": "Add a muted word or phrase on Twitter/X",
     "access": "write",
@@ -37898,6 +40397,46 @@
   },
   {
     "site": "twitter",
+    "name": "post-detail",
+    "description": "推文详情 (migrated; post_detail)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/post-detail.js",
+    "sourceFile": "twitter/post-detail.js"
+  },
+  {
+    "site": "twitter",
+    "name": "post-stats",
+    "description": "单帖数据 (migrated; post_stats)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/post-stats.js",
+    "sourceFile": "twitter/post-stats.js"
+  },
+  {
+    "site": "twitter",
     "name": "post-thread",
     "description": "Publish one thread by replying to each verified post in order",
     "access": "write",
@@ -37986,6 +40525,52 @@
     "modulePath": "twitter/profile.js",
     "sourceFile": "twitter/profile.js",
     "navigateBefore": "https://x.com"
+  },
+  {
+    "site": "twitter",
+    "name": "publish",
+    "description": "发布推文 (migrated; publish)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --text"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "images",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --images"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/publish.js",
+    "sourceFile": "twitter/publish.js"
   },
   {
     "site": "twitter",
@@ -38655,6 +41240,250 @@
   },
   {
     "site": "twitter",
+    "name": "upa-quote",
+    "description": "引用推文 (migrated; quote)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --text"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "images",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --images"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/upa-quote.js",
+    "sourceFile": "twitter/upa-quote.js"
+  },
+  {
+    "site": "twitter",
+    "name": "upa-reply",
+    "description": "回复推文 (migrated; reply)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "to",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --to"
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --text"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "images",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --images"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/upa-reply.js",
+    "sourceFile": "twitter/upa-reply.js"
+  },
+  {
+    "site": "twitter",
+    "name": "upa-search",
+    "description": "搜索推文 (migrated; search)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "keyword",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --keyword"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/upa-search.js",
+    "sourceFile": "twitter/upa-search.js"
+  },
+  {
+    "site": "twitter",
+    "name": "upa-whoami",
+    "description": "查登录态 (migrated; whoami)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "twitter/upa-whoami.js",
+    "sourceFile": "twitter/upa-whoami.js"
+  },
+  {
+    "site": "twitter",
+    "name": "user-lookup",
+    "description": "用户资料 (migrated; user_lookup)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      },
+      {
+        "name": "handle",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      },
+      {
+        "name": "user",
+        "type": "string",
+        "required": false,
+        "positional": true,
+        "help": "Username or user identifier"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/user-lookup.js",
+    "sourceFile": "twitter/user-lookup.js"
+  },
+  {
+    "site": "twitter",
+    "name": "user-posts",
+    "description": "用户推文 (migrated; user_posts)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      },
+      {
+        "name": "handle",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      },
+      {
+        "name": "user",
+        "type": "string",
+        "required": false,
+        "positional": true,
+        "help": "Username or user identifier"
+      }
+    ],
+    "type": "js",
+    "modulePath": "twitter/user-posts.js",
+    "sourceFile": "twitter/user-posts.js"
+  },
+  {
+    "site": "twitter",
+    "name": "where",
+    "description": "连接浏览器 (migrated; where)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "twitter/where.js",
+    "sourceFile": "twitter/where.js"
+  },
+  {
+    "site": "twitter",
     "name": "whoami",
     "description": "Show the current logged-in twitter account",
     "access": "read",
@@ -38786,6 +41615,58 @@
   },
   {
     "site": "upwork",
+    "name": "authorize",
+    "description": "授权 Upwork 官方 MCP (migrated; authorize)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/authorize.js",
+    "sourceFile": "upwork/authorize.js"
+  },
+  {
+    "site": "upwork",
+    "name": "client-detail",
+    "description": "查询客户公开信息 (migrated; client_detail)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/client-detail.js",
+    "sourceFile": "upwork/client-detail.js"
+  },
+  {
+    "site": "upwork",
     "name": "detail",
     "aliases": [
       "job",
@@ -38827,6 +41708,60 @@
     "modulePath": "upwork/detail.js",
     "sourceFile": "upwork/detail.js",
     "navigateBefore": false
+  },
+  {
+    "site": "upwork",
+    "name": "draft-profile-update",
+    "description": "准备资料修改草稿 (migrated; draft_profile_update)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/draft-profile-update.js",
+    "sourceFile": "upwork/draft-profile-update.js"
+  },
+  {
+    "site": "upwork",
+    "name": "draft-proposal",
+    "description": "准备投递草稿 (migrated; draft_proposal)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/draft-proposal.js",
+    "sourceFile": "upwork/draft-proposal.js"
   },
   {
     "site": "upwork",
@@ -38877,6 +41812,93 @@
   },
   {
     "site": "upwork",
+    "name": "job-detail",
+    "description": "查询职位详情 (migrated; job_detail)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/job-detail.js",
+    "sourceFile": "upwork/job-detail.js"
+  },
+  {
+    "site": "upwork",
+    "name": "list-api-tools",
+    "description": "查询已授权工具及参数 (migrated; list_api_tools)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --allow-untested"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/list-api-tools.js",
+    "sourceFile": "upwork/list-api-tools.js"
+  },
+  {
+    "site": "upwork",
+    "name": "list-proposals",
+    "description": "查询我的投递列表 (migrated; list_proposals)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --status"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cursor"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/list-proposals.js",
+    "sourceFile": "upwork/list-proposals.js"
+  },
+  {
+    "site": "upwork",
     "name": "login",
     "description": "Open upwork login and wait until the browser session is authenticated",
     "access": "write",
@@ -38905,6 +41927,179 @@
     "navigateBefore": false,
     "siteSession": "persistent",
     "defaultWindowMode": "foreground"
+  },
+  {
+    "site": "upwork",
+    "name": "maintain-session",
+    "description": "维持与核验授权 (migrated; maintain_session)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "refresh",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --refresh"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/maintain-session.js",
+    "sourceFile": "upwork/maintain-session.js"
+  },
+  {
+    "site": "upwork",
+    "name": "preview-proposal",
+    "description": "创建官方投递预览 (migrated; preview_proposal)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/preview-proposal.js",
+    "sourceFile": "upwork/preview-proposal.js"
+  },
+  {
+    "site": "upwork",
+    "name": "profile-detail",
+    "description": "查询自己的个人资料 (migrated; profile_detail)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/profile-detail.js",
+    "sourceFile": "upwork/profile-detail.js"
+  },
+  {
+    "site": "upwork",
+    "name": "profile-highlights",
+    "description": "查询个人资料亮点 (migrated; profile_highlights)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "state",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --state"
+      },
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --page"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": ""
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/profile-highlights.js",
+    "sourceFile": "upwork/profile-highlights.js"
+  },
+  {
+    "site": "upwork",
+    "name": "proposal-detail",
+    "description": "查询投递详情与状态 (migrated; proposal_detail)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/proposal-detail.js",
+    "sourceFile": "upwork/proposal-detail.js"
+  },
+  {
+    "site": "upwork",
+    "name": "proposal-requirements",
+    "description": "查询投递所需 Connects 和资格 (migrated; proposal_requirements)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/proposal-requirements.js",
+    "sourceFile": "upwork/proposal-requirements.js"
   },
   {
     "site": "upwork",
@@ -38976,6 +42171,184 @@
     "modulePath": "upwork/search.js",
     "sourceFile": "upwork/search.js",
     "navigateBefore": false
+  },
+  {
+    "site": "upwork",
+    "name": "search-jobs",
+    "description": "搜索职位 (migrated; search_jobs)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "rate-max",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --rate-max"
+      },
+      {
+        "name": "rate-min",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --rate-min"
+      },
+      {
+        "name": "budget-max",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --budget-max"
+      },
+      {
+        "name": "budget-min",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --budget-min"
+      },
+      {
+        "name": "client-hires-min",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --client-hires-min"
+      },
+      {
+        "name": "proposals-min",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --proposals-min"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --location"
+      },
+      {
+        "name": "experience-level",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --experience-level"
+      },
+      {
+        "name": "subcategory",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --subcategory"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --query"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --title"
+      },
+      {
+        "name": "skills",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --skills"
+      },
+      {
+        "name": "category",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --category"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      },
+      {
+        "name": "sort",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --sort"
+      },
+      {
+        "name": "job-type",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --job-type"
+      },
+      {
+        "name": "proposals-max",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --proposals-max"
+      },
+      {
+        "name": "verified-payment-only",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --verified-payment-only"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --cursor"
+      },
+      {
+        "name": "full-details",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --full-details"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/search-jobs.js",
+    "sourceFile": "upwork/search-jobs.js"
+  },
+  {
+    "site": "upwork",
+    "name": "upa-whoami",
+    "description": "查询登录账号与身份 (migrated; whoami)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "account",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --account"
+      }
+    ],
+    "type": "js",
+    "modulePath": "upwork/upa-whoami.js",
+    "sourceFile": "upwork/upa-whoami.js"
   },
   {
     "site": "upwork",
@@ -42531,6 +45904,52 @@
   },
   {
     "site": "xiaohongshu",
+    "name": "edit-note",
+    "description": "编辑已发布笔记 (migrated; edit_note)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "note",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --note"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --title"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "xiaohongshu/edit-note.js",
+    "sourceFile": "xiaohongshu/edit-note.js"
+  },
+  {
+    "site": "xiaohongshu",
     "name": "feed",
     "description": "小红书首页推荐 Feed (reads hydrated Pinia store)",
     "access": "read",
@@ -42625,6 +46044,18 @@
   },
   {
     "site": "xiaohongshu",
+    "name": "list-notes",
+    "description": "查看笔记列表 (migrated; list_notes)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "xiaohongshu/list-notes.js",
+    "sourceFile": "xiaohongshu/list-notes.js"
+  },
+  {
+    "site": "xiaohongshu",
     "name": "login",
     "description": "Open xiaohongshu login and wait until the browser session is authenticated",
     "access": "write",
@@ -42656,6 +46087,37 @@
   },
   {
     "site": "xiaohongshu",
+    "name": "maintain-session",
+    "description": "维持与核验登录态 (migrated; maintain_session)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "check",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --check"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      }
+    ],
+    "type": "js",
+    "modulePath": "xiaohongshu/maintain-session.js",
+    "sourceFile": "xiaohongshu/maintain-session.js"
+  },
+  {
+    "site": "xiaohongshu",
     "name": "note",
     "description": "获取小红书笔记正文和互动数据",
     "access": "read",
@@ -42679,6 +46141,38 @@
     "modulePath": "xiaohongshu/note.js",
     "sourceFile": "xiaohongshu/note.js",
     "navigateBefore": false
+  },
+  {
+    "site": "xiaohongshu",
+    "name": "note-stats",
+    "description": "笔记累计表现 (migrated; note_stats)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "note",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --note"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "xiaohongshu/note-stats.js",
+    "sourceFile": "xiaohongshu/note-stats.js"
   },
   {
     "site": "xiaohongshu",
@@ -42950,6 +46444,96 @@
   },
   {
     "site": "xiaohongshu",
+    "name": "upa-delete-note",
+    "description": "删除笔记 (migrated; delete_note)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "note",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --note"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "xiaohongshu/upa-delete-note.js",
+    "sourceFile": "xiaohongshu/upa-delete-note.js"
+  },
+  {
+    "site": "xiaohongshu",
+    "name": "upa-publish",
+    "description": "发布图文笔记 (migrated; publish)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "images",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --images"
+      },
+      {
+        "name": "tags",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --tags"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "xiaohongshu/upa-publish.js",
+    "sourceFile": "xiaohongshu/upa-publish.js"
+  },
+  {
+    "site": "xiaohongshu",
+    "name": "upa-whoami",
+    "description": "查登录态 (migrated; whoami)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "xiaohongshu/upa-whoami.js",
+    "sourceFile": "xiaohongshu/upa-whoami.js"
+  },
+  {
+    "site": "xiaohongshu",
     "name": "user",
     "description": "Get public notes from a Xiaohongshu user profile",
     "access": "read",
@@ -42990,6 +46574,18 @@
     "modulePath": "xiaohongshu/user.js",
     "sourceFile": "xiaohongshu/user.js",
     "navigateBefore": false
+  },
+  {
+    "site": "xiaohongshu",
+    "name": "where",
+    "description": "连接浏览器 (migrated; where)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "xiaohongshu/where.js",
+    "sourceFile": "xiaohongshu/where.js"
   },
   {
     "site": "xiaohongshu",
@@ -45481,6 +49077,70 @@
   },
   {
     "site": "zhihu",
+    "name": "delete-answer",
+    "description": "删除回答 (migrated; delete_answer)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/delete-answer.js",
+    "sourceFile": "zhihu/delete-answer.js"
+  },
+  {
+    "site": "zhihu",
+    "name": "delete-article",
+    "description": "删除文章 (migrated; delete_article)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/delete-article.js",
+    "sourceFile": "zhihu/delete-article.js"
+  },
+  {
+    "site": "zhihu",
     "name": "download",
     "description": "导出知乎专栏文章或回答为 Markdown 格式",
     "access": "read",
@@ -45520,6 +49180,84 @@
     "modulePath": "zhihu/download.js",
     "sourceFile": "zhihu/download.js",
     "navigateBefore": false
+  },
+  {
+    "site": "zhihu",
+    "name": "edit-answer",
+    "description": "修改回答 (migrated; edit_answer)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/edit-answer.js",
+    "sourceFile": "zhihu/edit-answer.js"
+  },
+  {
+    "site": "zhihu",
+    "name": "edit-article",
+    "description": "修改文章 (migrated; edit_article)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/edit-article.js",
+    "sourceFile": "zhihu/edit-article.js"
   },
   {
     "site": "zhihu",
@@ -45709,6 +49447,33 @@
   },
   {
     "site": "zhihu",
+    "name": "item-stats",
+    "description": "单篇数据 (migrated; item_stats)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --type"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/item-stats.js",
+    "sourceFile": "zhihu/item-stats.js"
+  },
+  {
+    "site": "zhihu",
     "name": "like",
     "description": "Like a Zhihu answer or article",
     "access": "write",
@@ -45744,6 +49509,80 @@
   },
   {
     "site": "zhihu",
+    "name": "list-answers",
+    "description": "查看我的回答 (migrated; list_answers)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/list-answers.js",
+    "sourceFile": "zhihu/list-answers.js"
+  },
+  {
+    "site": "zhihu",
+    "name": "list-articles",
+    "description": "查看我的文章 (migrated; list_articles)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/list-articles.js",
+    "sourceFile": "zhihu/list-articles.js"
+  },
+  {
+    "site": "zhihu",
+    "name": "list-comments",
+    "description": "读评论 (migrated; list_comments)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --type"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --id"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --limit"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/list-comments.js",
+    "sourceFile": "zhihu/list-comments.js"
+  },
+  {
+    "site": "zhihu",
     "name": "login",
     "description": "Open zhihu login and wait until the browser session is authenticated",
     "access": "write",
@@ -45773,6 +49612,37 @@
     "navigateBefore": false,
     "siteSession": "persistent",
     "defaultWindowMode": "foreground"
+  },
+  {
+    "site": "zhihu",
+    "name": "maintain-session",
+    "description": "维持与核验登录态 (migrated; maintain_session)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "check",
+        "type": "boolean",
+        "required": false,
+        "help": "Original adapter parameter --check"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/maintain-session.js",
+    "sourceFile": "zhihu/maintain-session.js"
   },
   {
     "site": "zhihu",
@@ -45812,6 +49682,112 @@
     "modulePath": "zhihu/pins.js",
     "sourceFile": "zhihu/pins.js",
     "navigateBefore": "https://www.zhihu.com"
+  },
+  {
+    "site": "zhihu",
+    "name": "publish-answer",
+    "description": "发布回答 (migrated; publish_answer)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "question",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --question"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "images",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --images"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "columns",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --columns"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/publish-answer.js",
+    "sourceFile": "zhihu/publish-answer.js"
+  },
+  {
+    "site": "zhihu",
+    "name": "publish-article",
+    "description": "发布文章 (migrated; publish_article)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "question",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --question"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "images",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --images"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "columns",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --columns"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/publish-article.js",
+    "sourceFile": "zhihu/publish-article.js"
   },
   {
     "site": "zhihu",
@@ -45893,6 +49869,77 @@
   },
   {
     "site": "zhihu",
+    "name": "save-answer-draft",
+    "description": "存回答草稿 (migrated; save_answer_draft)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "question",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --question"
+      },
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/save-answer-draft.js",
+    "sourceFile": "zhihu/save-answer-draft.js"
+  },
+  {
+    "site": "zhihu",
+    "name": "save-article-draft",
+    "description": "存文章草稿 (migrated; save_article_draft)",
+    "access": "write",
+    "strategy": "local",
+    "browser": false,
+    "args": [
+      {
+        "name": "file",
+        "type": "string",
+        "required": false,
+        "valueRequired": true,
+        "help": "Original adapter parameter --file"
+      },
+      {
+        "name": "exec",
+        "type": "boolean",
+        "required": false,
+        "help": "Explicitly execute the operation"
+      },
+      {
+        "name": "allow-untested",
+        "type": "boolean",
+        "required": false,
+        "help": "Acknowledge that the migrated write has not been reverified"
+      }
+    ],
+    "type": "js",
+    "modulePath": "zhihu/save-article-draft.js",
+    "sourceFile": "zhihu/save-article-draft.js"
+  },
+  {
+    "site": "zhihu",
     "name": "search",
     "description": "知乎搜索",
     "access": "read",
@@ -45940,6 +49987,18 @@
     "modulePath": "zhihu/search.js",
     "sourceFile": "zhihu/search.js",
     "navigateBefore": "https://www.zhihu.com"
+  },
+  {
+    "site": "zhihu",
+    "name": "upa-whoami",
+    "description": "查登录态 (migrated; whoami)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "zhihu/upa-whoami.js",
+    "sourceFile": "zhihu/upa-whoami.js"
   },
   {
     "site": "zhihu",
@@ -46047,6 +50106,18 @@
     "modulePath": "zhihu/user-articles.js",
     "sourceFile": "zhihu/user-articles.js",
     "navigateBefore": "https://www.zhihu.com"
+  },
+  {
+    "site": "zhihu",
+    "name": "where",
+    "description": "连接浏览器 (migrated; where)",
+    "access": "read",
+    "strategy": "local",
+    "browser": false,
+    "args": [],
+    "type": "js",
+    "modulePath": "zhihu/where.js",
+    "sourceFile": "zhihu/where.js"
   },
   {
     "site": "zhihu",

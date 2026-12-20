@@ -1,0 +1,202 @@
+sources:
+  migration-base:
+    type: local-source
+    name: Previous local adapter / xhs
+    location: previous local adapter source
+    version: 0.1.0
+    commit: null
+    note: 迁移自工作区已有代码；源目录未提供 Git 版本，以各能力文件 SHA-256 标识迁入内容。
+  cdp:
+    type: api
+    name: Chrome DevTools Protocol
+    version: null
+    documentation: https://chromedevtools.github.io/devtools-protocol/
+  easel:
+    type: local-source
+    name: Easel 本地参考副本
+    location: previous local reference checkout
+    version: null
+    commit: null
+    note: 原能力清单记录发布流程从此移植。
+  xiaohongshu-mcp:
+    type: open-source
+    repository: https://github.com/xpzouying/xiaohongshu-mcp
+    version: null
+    commit: null
+    note: Easel 发布实现和标题长度算法的上游参考。
+  creator-web:
+    type: api
+    name: 小红书创作中心网站接口
+    version: null
+    base: https://creator.xiaohongshu.com
+  browser-launcher:
+    type: local-source
+    name: MarketingAutomation Browser launch.ps1
+    location: "%LOCALAPPDATA%/MarketingAutomation/Browser/launch.ps1"
+    version: null
+    commit: null
+    note: 复用既有专用浏览器启动器及对应用户数据目录。
+  session-maintenance-core:
+    type: local-source
+    name: 本项目的会话维护实现
+    path: core/session.mjs
+    version: v1
+  write-validation-v1:
+    type: local-source
+    name: UPA 危险操作前置与回读加固
+    path: core/write-result.mjs
+    version: v1
+implementations:
+  list_notes-v1:
+    ability: list_notes
+    file: abilities/list_notes.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: creator-web
+        purpose: 创作中心数据或页面交互
+        endpoint: /note/user/posted
+    migration-sha256: a2493c774cc18387314e52a51c7fd2acfed6e560bf49f90c24138ffbec344440
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 79509de0c4202ddb33792b62e961835bd7959b38c84a122f74f21340b07e77eb
+    previous-tested-verification-fingerprint: 1c528e538e5ecc522bfc2dfde8c6fa897b000e9c0cba0d63218b9f05e76a8154
+    previous-fingerprint-basis: real-read
+  publish-v1:
+    ability: publish
+    file: abilities/publish.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: creator-web
+        purpose: 创作中心数据或页面交互
+      - ref: easel
+        purpose: 发布动作源码移植
+        path: skills/shared/scripts/xhs_publish.py
+        mode: ported
+      - ref: xiaohongshu-mcp
+        purpose: 经 Easel 间接继承的发布流程及标题口径
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 9b1e1323275cfb3f6edd0f30d7eb866ce4db031852f5bae736ecc178e14cd76f
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 5b403b575f5db475c8426162fdd8ef5daa7509c63ba9769f0ec71ff9edccf340
+    dry-run-verification-fingerprint: 1e31f27807b8f33adac3293f17646164dc3856c8c59969891aa72db965f560b5
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  edit_note-v1:
+    ability: edit_note
+    file: abilities/edit_note.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: creator-web
+        purpose: 创作中心数据或页面交互
+      - ref: xiaohongshu-mcp
+        purpose: 标题长度口径参考
+        mode: reference
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 5690278aeac89a03dfdacdaee3e35b1da622f63a03a3c300d9788f04984eecf7
+    tested-time: null
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  delete_note-v1:
+    ability: delete_note
+    file: abilities/delete_note.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: creator-web
+        purpose: 创作中心数据或页面交互
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 12c31e97c701bea2982f150eee89f307f0013b380b872b3d37dc667ce66c5334
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: d10ed259b6afd977f92c71e149383869a5575f1cebf1d6a4355b42c37032a7fc
+    dry-run-verification-fingerprint: 126bdb8202bdea819835ba8b53e28705f7c825cb909dad9366a80bee9a2d83b8
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  note_stats-v1:
+    ability: note_stats
+    file: abilities/note_stats.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: creator-web
+        purpose: 创作中心数据或页面交互
+        endpoint: /note/user/posted
+    migration-sha256: 4a7d4de91935d9197b32c4b4857385fc55a09015c9a111e8c5b70a39ea504643
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: dc8f25e9e608dca9d3aaa4f58b3baa90d75286e49d1fc383f9281ecfbc8a181a
+    previous-fingerprint-basis: historical-baseline
+  whoami-v1:
+    ability: whoami
+    file: abilities/whoami.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: creator-web
+        purpose: 创作中心数据或页面交互
+        endpoint: /api/galaxy/user/info
+    migration-sha256: 1c429765aa39dbdfe0cba53196b3dae7a0f88a53ffdd916ddb240f64bf192d9c
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: a9cbcd8605ee7d1b3b3464a17cabb22215a68ccba006fd50d1ecc8ef8b5372f1
+    previous-tested-verification-fingerprint: b5db02ec8990621dbb6cfd309fe5401558826dd8c965afe9818fa7812fb41004
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 实际登录身份与本机登记账号 ID 一致
+  where-v1:
+    ability: where
+    file: abilities/where.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器连接和调试端口查询
+    migration-sha256: 9255533f2c680508abadf4e67dc332adce90c00bb67f325432df573857f22f69
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: ae4a73a3dcf6da00c659054eaa77181cffe24fe4f720bf1500a22a77c7fb0665
+    previous-tested-verification-fingerprint: 9f7bfe21bb73fe989fd6e7ee6ce6c52b9196500dc2131637daee217ecf7af024
+    previous-fingerprint-basis: real-read
+  maintain_session-v1:
+    ability: maintain_session
+    file: abilities/maintain_session.mjs
+    sources:
+      - ref: browser-launcher
+        purpose: 确认专用 profile 归属并在需要时启动 Chrome
+      - ref: migration-base
+        purpose: 复用该平台已有 whoami 登录态核验
+        path: abilities/whoami.mjs
+      - ref: session-maintenance-core
+        purpose: 统一的 profile 归属检查、启动决策与账号状态核验
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 44a90d5ba27542555c45987e5e82d9389ab4a64f1dc408d8817bb79718a319ac
+    previous-fingerprint-basis: real-read

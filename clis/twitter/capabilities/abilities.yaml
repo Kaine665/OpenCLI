@@ -1,0 +1,508 @@
+version: 1
+updated: 2026-12-18
+platform: x
+categories:
+  - name: 账号
+    slug: account
+    description: 登录态、身份、资料与关系
+    abilities:
+      - name: 连接浏览器
+        slug: where
+        using: true
+        tested-time: null
+        channel: local
+        risk: none
+        note: 已实现已验证：确认 CDP 端口可达并列出当前标签页；端口由 X_CDP_PORT 覆盖
+        implementation: where-v1
+        evidence: 2026-12-19 UPA 正常调用入口的真实能力验收通过，对照数据及断言见运行目录 logs/verification 对应报告。
+        previous-tested-time: 2026-12-19
+        opencli-command: twitter where
+        opencli-verification: pending
+      - name: 查登录态
+        slug: whoami
+        using: true
+        tested-time: 2026-12-20
+        channel: web
+        risk: none
+        note: 已实现已验证：取当前账号昵称、@handle、user_id；未登录返回 2
+        implementation: whoami-v1
+        evidence: 2026-12-19 UPA 正常调用入口的真实能力验收通过，对照数据及断言见运行目录 logs/verification 对应报告。
+        previous-tested-time: 2026-12-19
+        opencli-command: twitter upa-whoami
+        opencli-verification: read-verified
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 实际登录身份与本机登记账号 ID 一致
+      - name: 账号数据
+        slug: account_stats
+        using: true
+        tested-time: null
+        channel: web
+        risk: none
+        verify: 当前账号粉丝数、关注数、推文数、主页信息；缺指标写 null，不写 0
+        note: 已实现已验证：只读当前登录账号概览，不接收他人账号；新接口字段 relationship_counts/tweet_counts 已适配
+        implementation: account_stats-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: twitter account-stats
+        opencli-verification: pending
+      - name: 账号主页资料
+        slug: profile_detail
+        using: false
+        tested-time: null
+        channel: public
+        risk: none
+        note: 待建（后续）：查看自己或指定账号的主页资料
+        previous-tested-time: null
+      - name: 修改资料
+        slug: edit_profile
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 暂缓：昵称、简介、头像、横幅；本期不做
+        previous-tested-time: null
+      - name: 粉丝列表
+        slug: followers
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: 待建（后续）：分页读关注者列表
+        previous-tested-time: null
+      - name: 关注列表
+        slug: following
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: 待建（后续）：分页读关注了谁
+        previous-tested-time: null
+      - name: 登录
+        slug: login
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 不做：登录一律在专用 profile 里手工完成，不自动填账号密码
+        previous-tested-time: null
+      - name: 切换账号
+        slug: switch_account
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 不做：多账号轮换易触发风控，且会打断采集口径
+        previous-tested-time: null
+      - name: 导出登录态
+        slug: export_cookies
+        using: false
+        tested-time: null
+        channel: local
+        risk: high
+        note: 不做：违反登录态解耦约定，CLI 不读不写 Cookie 文件
+        previous-tested-time: null
+      - name: 维持与核验登录态
+        slug: maintain_session
+        using: true
+        tested-time: null
+        risk: low
+        verify: 确认指定专用 profile 的调试端口归属；启动或复用浏览器后，whoami 返回明确的有效账号结果。
+        note: 使用现有启动器和只读账号查询；check 模式不启动未运行的 profile。平台会话期限取决于实际服务端机制。
+        implementation: maintain_session-v1
+        evidence: 2026-12-19 本机真实验证：专用 profile 归属正确，whoami 查询成功，预期账号标识一致。
+        previous-tested-time: 2026-12-19
+        opencli-command: twitter maintain-session
+        opencli-verification: pending
+  - name: 推文
+    slug: post
+    description: 发布、读取、删除自己的推文，读取任意公开推文
+    abilities:
+      - name: 发布推文
+        slug: publish
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        requires:
+          - 登录态
+          - 正文
+          - 可选图片 1-4 张
+        verify: CreateTweet / CreateNoteTweet 后回读我的推文列表，新 ID 命中且正文、图片一致才算 verified
+        note: 已实现已验证（2026-12-18）：纯文本、单张 PNG 图片、回读确认通过，测试推文已删除；CreateNoteTweet 长文未验证（未确认 Premium）；默认干跑，--exec 才真发；提交只点一次
+        implementation: publish-v1
+        previous-tested-time: null
+        opencli-command: twitter publish
+        opencli-verification: pending
+      - name: 回复推文
+        slug: reply
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        requires:
+          - 登录态
+          - 被回复推文 ID
+          - 正文
+          - 可选图片
+        verify: 回读新推文与详情，in_reply_to 指向目标推文且正文一致
+        note: 已实现已验证（2026-12-18）：CreateTweet 的 variables.reply 指向被回复推文；测试回复已删除
+        implementation: reply-v1
+        previous-tested-time: null
+        opencli-command: twitter upa-reply
+        opencli-verification: pending
+      - name: 引用推文
+        slug: quote
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        requires:
+          - 登录态
+          - 被引用推文 ID
+          - 自己的文字
+          - 可选图片
+        verify: 回读我的推文列表与详情，新推文带引用卡片且文字一致
+        note: 已实现已验证（2026-12-18）：CreateTweet 的 variables.attachment_url 指向被引用推文；测试引用已删除
+        implementation: quote-v1
+        previous-tested-time: null
+        opencli-command: twitter upa-quote
+        opencli-verification: pending
+      - name: 查看我的推文
+        slug: list_posts
+        using: true
+        tested-time: null
+        channel: web
+        risk: none
+        note: 已实现已验证（2026-12-18）：只读当前登录账号自己的推文，供发布回读与台账核对；支持分页
+        implementation: list_posts-v1
+        evidence: 2026-12-19 UPA 正常调用入口的真实能力验收通过，对照数据及断言见运行目录 logs/verification 对应报告。
+        previous-tested-time: 2026-12-19
+        opencli-command: twitter list-posts
+        opencli-verification: pending
+      - name: 推文详情
+        slug: post_detail
+        using: true
+        tested-time: null
+        channel: web
+        risk: none
+        note: 已实现已验证（2026-12-18）：按推文 ID 或链接读单条公开推文（含他人推文与回复串）
+        implementation: post_detail-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: twitter post-detail
+        opencli-verification: pending
+      - name: 单帖数据
+        slug: post_stats
+        using: true
+        tested-time: null
+        channel: web
+        risk: none
+        note: 已实现已验证（2026-12-18）：浏览、点赞、转推、回复、书签、引用计数；与 post_detail 共用底层接口
+        implementation: post_stats-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: twitter post-stats
+        opencli-verification: pending
+      - name: 删除推文
+        slug: delete_post
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        verify: DeleteTweet 后回读我的推文列表，该 ID 消失才算成功
+        note: 已实现已验证（2026-12-18）：只认显式帖子 ID + --exec；先校验是自己的推文；回读消失才算 verified
+        implementation: delete_post-v1
+        previous-tested-time: null
+        opencli-command: twitter delete-post
+        opencli-verification: dry-run
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 明确测试 ID，返回删除预览，无提交
+      - name: 串联推文
+        slug: thread
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 待建（后续）：多条推文逐条回复串联；需要显式帖子 ID 回读
+        previous-tested-time: null
+      - name: 编辑推文
+        slug: edit_post
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 暂缓：仅 X Premium 账号、发布后 1 小时内可编辑；参考项目未实现，待核实账号权益
+        previous-tested-time: null
+      - name: 推文草稿
+        slug: draft_post
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 暂缓：参考项目只实现 X Article 草稿，推文草稿接口未验证
+        previous-tested-time: null
+      - name: 定时发布
+        slug: schedule_post
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 不做：排期由飞书「内容发布」表控制，不使用平台排期
+        previous-tested-time: null
+      - name: 发布视频
+        slug: publish_video
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 待建（后续）：1 条视频，mp4/mov/webm，最大 512 MB，上传后需轮询转码 STATUS
+        previous-tested-time: null
+      - name: X Article 存草稿
+        slug: article_draft
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 待建（后续）：参考项目有 ArticleEntityDraftCreate 流程，本期先不做
+        previous-tested-time: null
+      - name: X Article 发布长文
+        slug: article_publish
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 待建（后续）：Markdown 长文，视账号权益启用
+        previous-tested-time: null
+  - name: 互动
+    slug: engagement
+    description: 点赞、转推、书签、关注、私信、投票
+    abilities:
+      - name: 点赞推文
+        slug: like_post
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 不做：营销号批量互动易风控，本期不开放
+        previous-tested-time: null
+      - name: 取消点赞
+        slug: unlike_post
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 不做：与点赞成对，本期不开放
+        previous-tested-time: null
+      - name: 转推
+        slug: retweet
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 不做：纯转推不是本期内容发布目标
+        previous-tested-time: null
+      - name: 取消转推
+        slug: unretweet
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 不做：与转推成对，本期不开放
+        previous-tested-time: null
+      - name: 添加书签
+        slug: bookmark
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 待建（后续）：内部素材收藏可用
+        previous-tested-time: null
+      - name: 取消书签
+        slug: unbookmark
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 待建（后续）：与添加书签成对
+        previous-tested-time: null
+      - name: 关注用户
+        slug: follow_user
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 不做：批量关注/取关是典型风控触发点
+        previous-tested-time: null
+      - name: 取消关注
+        slug: unfollow_user
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 不做：与关注成对，本期不开放
+        previous-tested-time: null
+      - name: 发私信
+        slug: send_dm
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 不做：私信营销风险高，且与内容发布无关
+        previous-tested-time: null
+      - name: 创建投票
+        slug: create_poll
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 不做：本期只做图文推文，不做投票
+        previous-tested-time: null
+  - name: 数据
+    slug: data
+    description: 账号分析数据与批量帖子表现
+    abilities:
+      - name: 账号分析
+        slug: account_analytics
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: 待探：X Analytics 页的曝光、互动率；视账号权益，能拿则补
+        previous-tested-time: null
+      - name: 批量帖子表现
+        slug: posts_stats
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: 待建（后续）：按我的推文列表批量取 post_stats，供台账回填
+        previous-tested-time: null
+  - name: 调研
+    slug: research
+    description: 站内公开内容搜索与用户查看
+    abilities:
+      - name: 搜索推文
+        slug: search
+        using: true
+        tested-time: null
+        channel: web
+        risk: low
+        note: 已实现已验证（2026-12-18）：走新版 Web App 接口 SearchByRawQuery（api.x.com）；旧 SearchTimeline 已 404 弃用；queryId 2026-12-18 抓取
+        implementation: search-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: twitter upa-search
+        opencli-verification: pending
+      - name: 用户资料
+        slug: user_lookup
+        using: true
+        tested-time: null
+        channel: public
+        risk: none
+        note: 已实现已验证（2026-12-18）：按 @handle 或 user_id 查公开资料
+        implementation: user_lookup-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: twitter user-lookup
+        opencli-verification: pending
+      - name: 用户推文
+        slug: user_posts
+        using: true
+        tested-time: null
+        channel: web
+        risk: none
+        note: 已实现已验证（2026-12-18）：读指定用户公开推文列表，可查别人；与 list_posts（只查自己）区分
+        implementation: user_posts-v1
+        previous-tested-time: 2026-12-18
+        opencli-command: twitter user-posts
+        opencli-verification: pending
+      - name: 首页时间线
+        slug: timeline
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: 待建（后续）：读自己的首页或关注流
+        previous-tested-time: null
+      - name: 趋势与 Explore
+        slug: trends
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: 待建（后续）：热榜与 Explore 新闻
+        previous-tested-time: null
+      - name: 列表时间线
+        slug: list_timeline
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: 暂缓：读 X List，本期不做
+        previous-tested-time: null
+  - name: 其他
+    slug: other
+    description: Spaces、社区、变现等非本期范围能力
+    abilities:
+      - name: Spaces
+        slug: spaces
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 不做：超出图文内容分发范围
+        previous-tested-time: null
+      - name: 社区
+        slug: communities
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 不做：超出图文内容分发范围
+        previous-tested-time: null
+      - name: 变现与订阅
+        slug: monetization
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 不做：超出本期范围
+        previous-tested-time: null
+commands:
+  - command: x where
+    ability: where
+  - command: x whoami [--json]
+    ability: whoami
+  - command: x account
+    ability: account_stats
+  - command: x publish [--text <正文> | --file <稿.md>] [--images <a.jpg,b.png>] [--exec]
+    ability: publish
+  - command: x reply --to <推文ID> [--text <正文> | --file <稿.md>] [--images <a.jpg,b.png>] [--exec]
+    ability: reply
+  - command: x quote --id <推文ID> [--text <正文> | --file <稿.md>] [--images <a.jpg,b.png>] [--exec]
+    ability: quote
+  - command: x list [--limit 20]
+    ability: list_posts
+  - command: x detail --id <推文ID|链接>
+    ability: post_detail
+  - command: x stats --id <推文ID|链接>
+    ability: post_stats
+  - command: x rm --id <推文ID> [--exec]
+    ability: delete_post
+  - command: x search --keyword <词> [--limit 20]
+    ability: search
+  - command: x user <@handle|user_id>
+    ability: user_lookup
+  - command: x user-posts <@handle|user_id> [--limit 20]
+    ability: user_posts
+  - command: x maintain-session [--check] [--allow-untested]
+    ability: maintain_session
+rules:
+  - 所有写操作必须回读校验，未回读一律报"结果未确认"，不报成功，不自动重试。
+  - 写操作默认演练，显式 --exec 才提交；提交只点一次，超时不重发。
+  - 删除只接受显式帖子 ID，且必须带 --exec；禁止按标题或关键词模糊删。
+  - 登录态留在专用 profile；CLI 只连 CDP 端口，不读不写 Cookie 文件。
+  - GraphQL 写请求必须带 X-Client-Transaction-Id 与 X-CSRF-Token；未签名不发送。
+  - queryId 会过期；从 fa0311/twitter-openapi 的 placeholder.json 刷新，失败回退内置表并回显。
+  - 平台缺的指标写 null，不写 0；0 只代表平台明确给出 0。
+  - 失败现场落运行目录 logs/x/<能力>-<时间戳>-<UUID>.png/.txt，不覆盖旧文件；X_DEBUG=1 打印每步耗时。
+session:
+  profile: Overseas
+  port: 9665
+  port-env: X_CDP_PORT
+  check-command: whoami

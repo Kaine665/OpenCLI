@@ -1,0 +1,73 @@
+sources:
+  hn-api-v0:
+    type: api
+    name: Hacker News Public API
+    version: v0
+    base: https://hacker-news.firebaseio.com/v0/
+    documentation: https://github.com/HackerNews/API
+  hn-faq:
+    type: documentation
+    name: Hacker News FAQ
+    url: https://news.ycombinator.com/newsfaq.html
+    observed: 2026-12-18
+implementations:
+  list_posts-v1:
+    ability: list_posts
+    file: abilities/list_posts.mjs
+    sources:
+      - ref: hn-api-v0
+        purpose: 榜单 ID 顺序及条目详情
+        endpoint: /v0/{top,new,best,ask,show,job}stories.json + /v0/item/{id}.json
+    tested-time: null
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: 94a8364ddcde9df75710fbb74ff135bed97e726935ddf33b23110b89b0253306
+    previous-tested-verification-fingerprint: 3ffc382ebb55288c4f553b915411b9d9cb04e8daeeff65791a0cfedf472aee66
+    previous-fingerprint-basis: real-read
+    opencli-verification: sampled-read
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: top 榜单前 2 条 ID 与现场前后公开 API 顺序一致；其他榜单本轮未复验
+  post_detail-v1:
+    ability: post_detail
+    file: abilities/post_detail.mjs
+    sources:
+      - ref: hn-api-v0
+        purpose: 按 ID 读取条目
+        endpoint: /v0/item/{id}.json
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: e224e1dd74279c5d304b0c678d23ac5bfb64d0026a5b7cb6cc7973c89c168bac
+    previous-tested-verification-fingerprint: 11847e2d0a616fbc2da100fc2b84f91dcca563310bd0bc16af4da7283d47a7a8
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 条目 8863 的 ID、类型、作者、标题及创建时间与公开 API 一致
+  list_comments-v1:
+    ability: list_comments
+    file: abilities/list_comments.mjs
+    sources:
+      - ref: hn-api-v0
+        purpose: 从父条目的 kids 读取直接子评论
+        endpoint: /v0/item/{id}.json
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: 98b261af4c1c563849b6db36fbc6eeb9f0b6d4ad8c84646244bc01de6f6089e4
+    previous-tested-verification-fingerprint: 22a3f139270ff5d3ab442c4d62ea40af20039cb3910811fee4f57877d823ceb0
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 条目 8863 的前 2 条评论 ID 与父条目 kids 一致，parent 匹配
+  user_lookup-v1:
+    ability: user_lookup
+    file: abilities/user_lookup.mjs
+    sources:
+      - ref: hn-api-v0
+        purpose: 查询公开用户资料
+        endpoint: /v0/user/{username}.json
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: 3e4546ed3ad8f3a5a20936b24668d2d1b3c5a1dc57352691fe817e15a04733fb
+    previous-tested-verification-fingerprint: e35d9b2e02cb3a74260654feadb787ff950dc079f907edd4aa2c86efc1d326df
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: dhouston 的 ID 与创建时间和独立请求结果一致

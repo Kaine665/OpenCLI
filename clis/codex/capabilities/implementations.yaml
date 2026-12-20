@@ -1,0 +1,476 @@
+sources:
+  codex-cli-0.169.0:
+    type: cli
+    name: 独立 Codex CLI（npm 安装）
+    version: 0.169.0
+    command: codex
+    documentation: codex --help
+    repository: https://github.com/openai/codex
+    observed: 2026-12-19
+  codex-app-server-0.179.0-alpha.5.1:
+    type: api
+    name: Codex 桌面内置 App Server JSON-RPC
+    version: 0.179.0-alpha.5.1
+    protocol: JSONL JSON-RPC
+    documentation: https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md
+    schema: codex.exe app-server generate-json-schema --experimental
+    observed: 2026-12-19
+    note: 本地 stdio 读取已有桌面会话成功；共享 proxy 控制套接字当前 Windows 返回 10050，实时控制待实际连接验收。
+implementations:
+  cli_version-cli-v1:
+    ability: cli_version
+    file: cli/inspect.mjs
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: --version
+        purpose: 实际版本与来源登记一致
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 919fc713c770429d94b84cc69ccce585c59978d0bf18d493edb1a1241bf2d1ad
+    previous-tested-verification-fingerprint: 8f2d0652606c010969b170bc119e7f2973205a31557ffb660e7dd94c443a5b90
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 独立原生 CLI 版本 0.169.0 与来源登记一致
+  cli_help-cli-v1:
+    ability: cli_help
+    file: cli/inspect.mjs
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: --help
+        purpose: 实际原生命令帮助一致
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: d5988740ab48588fdab43e509a56b70a0781c2056e8f0ff5f82797df6d3e7a3b
+    previous-tested-verification-fingerprint: d3e9797ac3b86be7a6a6f1c2a2ad1c6a02163a6468b5d5e294199d774bfdf1f7
+    previous-fingerprint-basis: real-read
+  cli_auth_status-cli-v1:
+    ability: cli_auth_status
+    file: cli/inspect.mjs
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: login status
+        purpose: 实际 CLI 登录方法和状态一致
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: a8832322fa594f2e07355ce53cc45424c697b2138c437a1b8b3e87dbe35cca43
+    previous-tested-verification-fingerprint: df46f365f993f2ebe2b271cb10e8cb0f9f60d755e4d4114c54a18b39cd768121
+    previous-fingerprint-basis: real-read
+    opencli-verification: observed-read
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 原生 auth status 成功并确认已登录
+  app_server_version-app-server-v1:
+    ability: app_server_version
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: --version
+        purpose: 实际桌面版本与来源登记一致
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: bee4c9336408872f5f2fa859332c7aef813d9d570dd5d5d0b60c1e54b7522d67
+    previous-tested-verification-fingerprint: 9805a28b6998f6c5feb0412d4df4828fb9ac75214987b0ac2fb6dc733c0c5e8f
+    previous-fingerprint-basis: real-read
+  whoami-app-server-v1:
+    ability: whoami
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: account/read
+        purpose: 核对实际账号身份
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 19774142c7041e58c8673966343e60651c674df84b611cf8b3914da3520cf2f0
+    previous-tested-verification-fingerprint: ba4efa25e713651f68bdcd273fde40eb26bac405758b1278ccfb33a6ade5b5f6
+    previous-fingerprint-basis: real-read
+  maintain_session-app-server-v1:
+    ability: maintain_session
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: account/read + account/rateLimits/read
+        purpose: 真实额度查询成功且账号身份不变
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: ba130586506cc934b919c98a59402a211b72fa49038bca95b001115e9f00c0a5
+    previous-tested-verification-fingerprint: 3529cce285bb2b4a4caca92e73ce3c163a8482e7ed3df3d20efbc5f2512cd55c
+    previous-fingerprint-basis: real-read
+  rate_limits-app-server-v1:
+    ability: rate_limits
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: account/rateLimits/read
+        purpose: 核对实际账号额度状态
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: afbaf828d133977b230964848129cf8bce38c09707089487fe90889db2e3babd
+    previous-tested-verification-fingerprint: 6bb3d6a1171ffc6edfe3450844a6d65edad3e7e07d1eb77b65e7178dca62f145
+    previous-fingerprint-basis: real-read
+  list_models-app-server-v1:
+    ability: list_models
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: model/list
+        purpose: 模型ID及分页与原生响应一致
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 163e458b9eaf1b3edeb7fc3a4ea8ef6572b46f036536acdc29bb8b7a9f465b8e
+    previous-tested-verification-fingerprint: b6f2538f77879477e124a303dd83529573c6db0cd0d778d310a926a8bfbc18a3
+    previous-fingerprint-basis: real-read
+  list_threads-app-server-v1:
+    ability: list_threads
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/list
+        purpose: 返回当前账号可见的真实会话和游标
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: d519cd71af2473733a112b727f8030940d8c6806898fa27e48f78b9d3b6612ee
+    previous-tested-verification-fingerprint: 0a0163645e6bdf91d8b916b6527709d3132b0743c9b1201785c45091a4d8e5dd
+    previous-fingerprint-basis: real-read
+  thread_detail-app-server-v1:
+    ability: thread_detail
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/read
+        purpose: 指定会话ID及工作区与原生返回一致
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 809dbde0b75839ad8fa4147386547adffefe53e36e5945e14daa2cb12ba3fab8
+    previous-tested-verification-fingerprint: ba5757a1882e51e1011edcf0a6f1cd42716f90543434f7e82f2eed835453cc37
+    previous-fingerprint-basis: real-read
+  list_turns-app-server-v1:
+    ability: list_turns
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/turns/list
+        purpose: 目标会话 turn ID 与记录一致
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 5895319dd0e30535dfc81b1dda0ab14c2e71cf66964b0d44aff6b0a517e97351
+    previous-tested-verification-fingerprint: 3e51d8ba2d50a6a0deb68390482c79886a8af122d694fcb17c37d5a76c55ba7b
+    previous-fingerprint-basis: real-read
+  list_items-app-server-v1:
+    ability: list_items
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/items/list
+        purpose: 核对指定会话及 turn 的实际工具及消息条目
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 864d4946ff5ed9f843cddcc5d82e5f4985d64402d0f87667d46341b0d9b7e4c3
+    previous-tested-verification-fingerprint: 45195171b110fb742d7e164e07739877b949e4b52f23fb0fde0fb0de75cbf886
+    previous-fingerprint-basis: real-read
+  list_loaded_threads-app-server-v1:
+    ability: list_loaded_threads
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/loaded/list
+        purpose: 返回指定服务连接的真实已加载会话
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 3730306889ae6042edf411f1e2fa944b44741e25a2f4edfaa355628bdd7b2910
+    previous-tested-verification-fingerprint: b03c38327d3bacfb40cae6fb497a0e2a9ec3b0e06ed2ebbf39debbcb91364396
+    previous-fingerprint-basis: real-read
+  list_queue-app-server-v1:
+    ability: list_queue
+    file: app-server/inspect.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/queue/list
+        purpose: 目标会话排队消息及游标一致
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 51429244ae1bfd6fd3c505a6ed134a82091f7ca405b543b44e133d4d073473d8
+    previous-tested-verification-fingerprint: 41b305af46bca96733c9199484602ea6b69688a645712141d313f630f98759e8
+    previous-fingerprint-basis: real-read
+  rename_thread-app-server-v1:
+    ability: rename_thread
+    file: app-server/manage.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/name/set
+        purpose: 目标ID与实际标题匹配
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 4a9567f1493f7c4813d350a01fe9f7247e40ca1262d1f57fcbd205720bc1bbaf
+    dry-run-verification-fingerprint: f637ed8918116a80f48bc04b1c0043c468e7d3684456a21d6ef1e3fbd990ca89
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 4a9567f1493f7c4813d350a01fe9f7247e40ca1262d1f57fcbd205720bc1bbaf
+    previous-tested-verification-fingerprint: f637ed8918116a80f48bc04b1c0043c468e7d3684456a21d6ef1e3fbd990ca89
+    previous-fingerprint-basis: real-write
+  archive_thread-app-server-v1:
+    ability: archive_thread
+    file: app-server/manage.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/archive
+        purpose: 核对当前账号的实际归档状态
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 1c1e61d08507b0b211bf8bf40e3ee57da2f6cf6ade708bd0040603a066f393d0
+    dry-run-verification-fingerprint: 73da91864686ca1f9e65616a3e48269a7fb0e131747a3a02e514982d66006145
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 1c1e61d08507b0b211bf8bf40e3ee57da2f6cf6ade708bd0040603a066f393d0
+    previous-tested-verification-fingerprint: 73da91864686ca1f9e65616a3e48269a7fb0e131747a3a02e514982d66006145
+    previous-fingerprint-basis: real-write
+  unarchive_thread-app-server-v1:
+    ability: unarchive_thread
+    file: app-server/manage.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/unarchive
+        purpose: 核对当前账号的实际恢复状态
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 659dec7fca528b30d04e05a8f0e41b16745c915e8df824930715463f3eef6b7f
+    dry-run-verification-fingerprint: 7b6a1d972023ad345358ec8b3a962a91937b7ae5d7ad356d7ed8b92843a35cb9
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 659dec7fca528b30d04e05a8f0e41b16745c915e8df824930715463f3eef6b7f
+    previous-tested-verification-fingerprint: 7b6a1d972023ad345358ec8b3a962a91937b7ae5d7ad356d7ed8b92843a35cb9
+    previous-fingerprint-basis: real-write
+  fork_thread-app-server-v1:
+    ability: fork_thread
+    file: app-server/manage.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/fork
+        purpose: 实际新会话ID不同且来源ID与预期一致
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 033b29f8902f9baa55475e4329e4369c7ac60b56387b7252d6a910a0a594265d
+    dry-run-verification-fingerprint: b5ec897440b94dac6dd58d310f68dcc5200c9af0033e88568630714e8265fd13
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 033b29f8902f9baa55475e4329e4369c7ac60b56387b7252d6a910a0a594265d
+    previous-tested-verification-fingerprint: b5ec897440b94dac6dd58d310f68dcc5200c9af0033e88568630714e8265fd13
+    previous-fingerprint-basis: real-write
+  queue_message-app-server-v1:
+    ability: queue_message
+    file: app-server/manage.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/queue/add
+        purpose: 回读唯一排队ID与实际消息内容
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: fc69cae1344fa15a3c74edaad986a265e65519ecd4781465e15223b9a0b5d82f
+    dry-run-verification-fingerprint: a5681aaf70aee18bf27508786fd2101c4686b21dc26e37ad9049cafe62351491
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: fc69cae1344fa15a3c74edaad986a265e65519ecd4781465e15223b9a0b5d82f
+    previous-tested-verification-fingerprint: a5681aaf70aee18bf27508786fd2101c4686b21dc26e37ad9049cafe62351491
+    previous-fingerprint-basis: real-write
+  remove_queued_message-app-server-v1:
+    ability: remove_queued_message
+    file: app-server/manage.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/queue/delete
+        purpose: 目标排队ID消失且其他消息保留
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 5d3de0164f17c7110bc0693dc2f0cbb0153e50aee907130d43f24295360712a9
+    dry-run-verification-fingerprint: 854a95c1231212041a1de696ff48ff4a6c362cacf9f65a46b4f781292e3ac297
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 5d3de0164f17c7110bc0693dc2f0cbb0153e50aee907130d43f24295360712a9
+    previous-tested-verification-fingerprint: 854a95c1231212041a1de696ff48ff4a6c362cacf9f65a46b4f781292e3ac297
+    previous-fingerprint-basis: real-write
+  run_task-cli-v1:
+    ability: run_task
+    file: cli/task.mjs
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: exec --json
+        purpose: 实际 JSONL turn 完成及回复，独立读回持久会话
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: fbde3ff10fb0386db6cc7e46b336a9bd1acc3d10182bae6714fc77de78448718
+    dry-run-verification-fingerprint: f74566dc76f788f9690193d0680dc7180dd82fb2a3f1b11886c57bd379d6da56
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: fbde3ff10fb0386db6cc7e46b336a9bd1acc3d10182bae6714fc77de78448718
+    previous-tested-verification-fingerprint: f74566dc76f788f9690193d0680dc7180dd82fb2a3f1b11886c57bd379d6da56
+    previous-fingerprint-basis: real-write
+    opencli-verification: dry-run
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 真实 CLI 预览进入 dry-run，未启动模型
+  resume_task-cli-v1:
+    ability: resume_task
+    file: cli/task.mjs
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: exec resume --json
+        purpose: 目标会话 ID 一致及新增 turn 完成
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 0dd07cd86c0a0b1d6c8f695d9f27f07fa3b950ba144ea0ceea508f1949f45f40
+    dry-run-verification-fingerprint: 7fe4fa78e157fc0cb3d7a15470decf1e2faa7b9ca7cf903ba827488d07a8f916
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 0dd07cd86c0a0b1d6c8f695d9f27f07fa3b950ba144ea0ceea508f1949f45f40
+    previous-tested-verification-fingerprint: 7fe4fa78e157fc0cb3d7a15470decf1e2faa7b9ca7cf903ba827488d07a8f916
+    previous-fingerprint-basis: real-write
+  fork_task-cli-v1:
+    ability: fork_task
+    file: cli/task.mjs
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: exec fork --json
+        purpose: 新会话ID不同且任务完成
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 052dfe81f0c24582632b4aa49aa81c0ccd6acc92cb587d7ab4c515256ad2bf2a
+    dry-run-verification-fingerprint: 4c24496d22e48a72cb96063ac3957e597c6564c782bcc9d4cd36c6a9c82945e3
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 052dfe81f0c24582632b4aa49aa81c0ccd6acc92cb587d7ab4c515256ad2bf2a
+    previous-tested-verification-fingerprint: 4c24496d22e48a72cb96063ac3957e597c6564c782bcc9d4cd36c6a9c82945e3
+    previous-fingerprint-basis: real-write
+  start_thread-app-server-v1:
+    ability: start_thread
+    file: app-server/task.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/start + turn/start
+        purpose: 返回真实会话及turn ID，回读本轮输入与回复
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 5f6a3da5beef9166ce52cb0cc5c743d42f710a3782890a87bfe5806fc98b78de
+    dry-run-verification-fingerprint: f28d14abe4a5b9669dfb8bbc2cc3ba62ed94cffb1a7c5a215249eb48504d2eaa
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 5f6a3da5beef9166ce52cb0cc5c743d42f710a3782890a87bfe5806fc98b78de
+    previous-tested-verification-fingerprint: f28d14abe4a5b9669dfb8bbc2cc3ba62ed94cffb1a7c5a215249eb48504d2eaa
+    previous-fingerprint-basis: real-write
+  send_message-app-server-v1:
+    ability: send_message
+    file: app-server/task.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: thread/resume + turn/start
+        purpose: 指定会话 ID、turn 完成及本轮实际消息回读一致
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 5db397a0018434638404c2dfd4b3b63ad1370c8258c708bcabc966c7a2363c0b
+    dry-run-verification-fingerprint: 97b601fafd70d25e2d96bbad00741cee93db5eff616bf344914a850d7bd604e5
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 5db397a0018434638404c2dfd4b3b63ad1370c8258c708bcabc966c7a2363c0b
+    previous-tested-verification-fingerprint: 97b601fafd70d25e2d96bbad00741cee93db5eff616bf344914a850d7bd604e5
+    previous-fingerprint-basis: real-write
+  steer_turn-app-server-v1:
+    ability: steer_turn
+    file: app-server/live.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: turn/steer
+        purpose: 实际活动 turn 和新增指令匹配
+    tested-time: null
+    previous-tested-time: null
+  interrupt_turn-app-server-v1:
+    ability: interrupt_turn
+    file: app-server/live.mjs
+    sources:
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: invoke
+        command: turn/interrupt
+        purpose: 指定活动 turn 实际变为 interrupted
+    tested-time: null
+    previous-tested-time: null
+  delete_thread-cli-candidate:
+    ability: delete_thread
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: delete
+        purpose: 原生 CLI 候选命令
+    tested-time: null
+    note: 原生帮助已确认，CLI 缺少独立结构化状态回读入口；待候选实现逐项验证。
+    previous-tested-time: null
+  queue_message-cli-v1:
+    ability: queue_message
+    file: cli/manage.mjs
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: queue --thread --message
+        purpose: CLI 原生事件排队回执
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: verify
+        purpose: 只读核对真实账号、目标与结果，所有变更由 CLI 执行
+    tested-time: null
+    note: 独立 CLI 的候选方案；当前默认实现由 App Server 提供。
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: f9130b7bdddf998117f1431d293e80a99f0ed46add9269c8d4d81180fd93de84
+    dry-run-verification-fingerprint: a5681aaf70aee18bf27508786fd2101c4686b21dc26e37ad9049cafe62351491
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: f9130b7bdddf998117f1431d293e80a99f0ed46add9269c8d4d81180fd93de84
+    previous-tested-verification-fingerprint: a5681aaf70aee18bf27508786fd2101c4686b21dc26e37ad9049cafe62351491
+    previous-fingerprint-basis: real-write
+  archive_thread-cli-v1:
+    ability: archive_thread
+    file: cli/manage.mjs
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: archive
+        purpose: CLI 原生归档
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: verify
+        purpose: 只读核对真实账号、目标与结果，所有变更由 CLI 执行
+    tested-time: null
+    note: 独立 CLI 的候选方案；当前默认实现由 App Server 提供。
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: fe9aab88f4e5a7ea54ac6655266b7904725c6a494cad383abe748dca7c590f84
+    dry-run-verification-fingerprint: 73da91864686ca1f9e65616a3e48269a7fb0e131747a3a02e514982d66006145
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: fe9aab88f4e5a7ea54ac6655266b7904725c6a494cad383abe748dca7c590f84
+    previous-tested-verification-fingerprint: 73da91864686ca1f9e65616a3e48269a7fb0e131747a3a02e514982d66006145
+    previous-fingerprint-basis: real-write
+  unarchive_thread-cli-v1:
+    ability: unarchive_thread
+    file: cli/manage.mjs
+    sources:
+      - ref: codex-cli-0.169.0
+        mode: invoke
+        command: unarchive
+        purpose: CLI 原生恢复归档
+      - ref: codex-app-server-0.179.0-alpha.5.1
+        mode: verify
+        purpose: 只读核对真实账号、目标与结果，所有变更由 CLI 执行
+    tested-time: null
+    note: 独立 CLI 的候选方案；当前默认实现由 App Server 提供。
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: b419e3eb317a3f4a8e95bcd23f5867d447652af7f87cfdb443aecd02c8227ed8
+    dry-run-verification-fingerprint: 7b6a1d972023ad345358ec8b3a962a91937b7ae5d7ad356d7ed8b92843a35cb9
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: b419e3eb317a3f4a8e95bcd23f5867d447652af7f87cfdb443aecd02c8227ed8
+    previous-tested-verification-fingerprint: 7b6a1d972023ad345358ec8b3a962a91937b7ae5d7ad356d7ed8b92843a35cb9
+    previous-fingerprint-basis: real-write

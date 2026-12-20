@@ -1,0 +1,742 @@
+version: 2
+updated: 2026-12-06
+platform: zhihu
+categories:
+  - name: 账号
+    slug: account
+    description: 登录态、身份、资料
+    abilities:
+      - name: 连接浏览器
+        slug: where
+        using: true
+        tested-time: null
+        channel: local
+        risk: none
+        evidence: 2026-12-19 UPA 正常调用入口的真实能力验收通过，对照数据及断言见运行目录 logs/verification 对应报告。
+        note: 只查调试端口与标签页，不碰业务；默认连 Publish profile 的 9667，端口冲突用 ZHIHU_CDP_PORT 覆盖
+        implementation: where-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: zhihu where
+        opencli-verification: pending
+      - name: 查登录态
+        slug: whoami
+        using: true
+        tested-time: 2026-12-20
+        channel: web
+        risk: none
+        verify: GET /api/v4/me 返回 id 与 url_token；再取 members/{token} 拿回答/文章/关注者/获赞底数
+        evidence: 2026-12-19 UPA 正常调用入口的真实能力验收通过，对照数据及断言见运行目录 logs/verification 对应报告。
+        note: 页面内同源 fetch，不需要 ZSE 签名；401/403 视为未登录
+        implementation: whoami-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: zhihu upa-whoami
+        opencli-verification: read-verified
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 实际登录身份与本机登记账号 ID 一致
+      - name: 扫码登录
+        slug: login
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 已有持久 profile 时用不到；登录态失效才需要（走 App 扫码）
+        previous-tested-time: null
+      - name: 改个人资料
+        slug: edit_profile
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 待探：简介、头像在 /settings/profile；昵称多年只允许 App 内改且 7 天一次，网页端大概率改不了
+        previous-tested-time: null
+      - name: 切换账号
+        slug: switch_account
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 不做：多账号轮换容易踩风控，且会打断采集计时
+        previous-tested-time: null
+      - name: 导出登录态
+        slug: export_cookies
+        using: false
+        tested-time: null
+        channel: local
+        risk: high
+        note: 不做：凭据外泄风险，脚本内自用即可
+        previous-tested-time: null
+      - name: 维持与核验登录态
+        slug: maintain_session
+        using: true
+        tested-time: null
+        risk: low
+        verify: 确认指定专用 profile 的调试端口归属；启动或复用浏览器后，whoami 返回明确的有效账号结果。
+        note: 使用现有启动器和只读账号查询；check 模式不启动未运行的 profile。平台会话期限取决于实际服务端机制。
+        implementation: maintain_session-v1
+        evidence: 2026-12-19 本机真实验证：专用 profile 归属正确，whoami 查询成功，预期账号标识一致。
+        previous-tested-time: 2026-12-19
+        opencli-command: zhihu maintain-session
+        opencli-verification: pending
+  - name: 回答
+    slug: answer
+    description: 在已有问题下写、改、撤自己的回答
+    abilities:
+      - name: 查看我的回答
+        slug: list_answers
+        using: true
+        tested-time: null
+        channel: web
+        risk: none
+        verify: GET /api/v4/members/{token}/answers，逐页拉到 limit 或 is_end
+        evidence: 2026-12-19 UPA 正常调用入口的真实能力验收通过，对照数据及断言见运行目录 logs/verification 对应报告。
+        note: 每条带问题 ID 与标题——发布/修改回答都要用它定位问题
+        implementation: list_answers-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: zhihu list-answers
+        opencli-verification: pending
+      - name: 读回答详情
+        slug: answer_detail
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        verify: GET /api/v4/answers/{id}?include=content
+        note: 读正文、作者、所属问题；item_stats 只取计数，正文走这条（调研与改稿核对都用）
+        previous-tested-time: null
+      - name: 存回答草稿
+        slug: save_answer_draft
+        using: true
+        tested-time: null
+        channel: web
+        risk: low
+        requires:
+          - 登录态
+          - 问题 ID
+          - 正文
+        verify: POST /api/v4/questions/{id}/draft 后 GET 同一路径，正文与本稿一致
+        evidence: 2026-12-06 真机写入问题 2112651933676860863，回读 366 字一致，exit 0
+        note: body 照页面原样：content 传 HTML（<p> 分段）+ settings 默认值；写前会先读旧草稿，覆盖前提示
+        implementation: save_answer_draft-v1
+        previous-tested-time: null
+        opencli-command: zhihu save-answer-draft
+        opencli-verification: pending
+      - name: 发布回答
+        slug: publish_answer
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        requires:
+          - 登录态
+          - 问题 ID（回答必须挂在已有问题下）
+          - 正文
+          - 可选图片
+        verify: POST /api/v4/questions/{id}/answers 后回读「我的回答」，新出现的 ID 命中才算成功
+        note: 已实现，未真机发布过；首次真发前先确认这条问题确实要答
+        implementation: publish_answer-v1
+        previous-tested-time: null
+        opencli-command: zhihu publish-answer
+        opencli-verification: pending
+      - name: 修改回答
+        slug: edit_answer
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        verify: PATCH /api/v4/answers/{id} 后回读正文比对
+        note: 已实现，未真机验证（账号暂无回答）；与现状一致会拒提交，省一次重新过审
+        implementation: edit_answer-v1
+        previous-tested-time: null
+        opencli-command: zhihu edit-answer
+        opencli-verification: pending
+      - name: 删除回答
+        slug: delete_answer
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        verify: DELETE /api/v4/answers/{id} 后回读，读不到才算成功
+        note: 已实现，未真机验证（账号暂无回答）；删前校验作者 token，不是本人一律拒
+        implementation: delete_answer-v1
+        previous-tested-time: null
+        opencli-command: zhihu delete-answer
+        opencli-verification: pending
+      - name: 改回答设置
+        slug: set_answer_settings
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 评论权限、转载授权、内容声明；与正文分开提交，改完走 PATCH /api/v4/answers/{id}
+        previous-tested-time: null
+      - name: 回答置顶
+        slug: pin_answer
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 作者可在自己回答的问题下置顶一条回答；对引流影响有限，优先级低
+        previous-tested-time: null
+      - name: 赞同回答
+        slug: vote_answer
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        verify: POST /api/v4/answers/{id}/voters，回读 voters 列表出现自己；取消走 DELETE
+        note: 对外可见的社交动作，批量点赞是典型风控触发点，只允许单条显式 ID
+        previous-tested-time: null
+      - name: 反对回答
+        slug: oppose_answer
+        using: false
+        tested-time: null
+        channel: public
+        risk: mid
+        note: 不公开显示谁点了反对，但同样计入账号行为画像；不建议在工具里批量用
+        previous-tested-time: null
+      - name: 感谢回答
+        slug: thank_answer
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        previous-tested-time: null
+      - name: 收藏回答
+        slug: favorite_answer
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        previous-tested-time: null
+  - name: 文章
+    slug: article
+    description: 知乎专栏文章，有标题、封面，与回答分开
+    abilities:
+      - name: 查看我的文章
+        slug: list_articles
+        using: true
+        tested-time: null
+        channel: web
+        risk: none
+        verify: GET /api/v4/members/{token}/articles，逐页拉到 limit 或 is_end
+        evidence: 2026-12-06 真机跑通，账号暂无文章，正确输出「账号下暂无文章」
+        note: 文章链接形如 https://zhuanlan.zhihu.com/p/{id}
+        implementation: list_articles-v1
+        previous-tested-time: 2026-12-06
+        opencli-command: zhihu list-articles
+        opencli-verification: pending
+      - name: 读文章详情
+        slug: article_detail
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        verify: 已发布走 GET /api/articles/{id}，草稿只有 GET /api/articles/{id}/draft
+        note: 已发布与未发布是两个分支，弄错就 404——这是踩过的坑
+        previous-tested-time: null
+      - name: 存文章草稿
+        slug: save_article_draft
+        using: true
+        tested-time: null
+        channel: web
+        risk: low
+        requires:
+          - 登录态
+          - 标题
+          - 正文
+        verify: POST /api/articles/drafts 建壳 → PATCH /api/articles/{id}/draft 写正文 → GET /api/articles/{id}/draft 回读
+        evidence: 2026-12-06 真机建草稿 2113009679110496285，标题与正文回读一致，exit 0
+        note: 未发布文章只在 /draft 分支存在，/api/articles/{id} 对草稿返回 404；回读要把 &#34; 之类实体还原再比
+        implementation: save_article_draft-v1
+        previous-tested-time: null
+        opencli-command: zhihu save-article-draft
+        opencli-verification: pending
+      - name: 发布文章
+        slug: publish_article
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        requires:
+          - 登录态
+          - 标题
+          - 正文
+          - 封面1张
+          - 可选内置图片
+        verify: 建壳 → PATCH 正文 → PUT /api/articles/{id}/publish → 回读「我的文章」
+        note: 已实现，未真机发布过；发布=对外可见，首次真发前最好人工确认一次
+        implementation: publish_article-v1
+        previous-tested-time: null
+        opencli-command: zhihu publish-article
+        opencli-verification: pending
+      - name: 修改文章
+        slug: edit_article
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        verify: PATCH /api/articles/{id}/draft 后回读标题与正文
+        evidence: 2026-12-06 对草稿 2113009679110496285 追加一段后回读一致，exit 0；同稿重跑判「一致，不提交」
+        note: 先读现状，与目标一致就不提交；草稿与已发布文章都走同一接口
+        implementation: edit_article-v1
+        previous-tested-time: null
+        opencli-command: zhihu edit-article
+        opencli-verification: pending
+      - name: 删除文章
+        slug: delete_article
+        using: true
+        tested-time: null
+        channel: web
+        risk: high
+        verify: DELETE /api/articles/{id} 后回读，读不到才算成功
+        evidence: 2026-12-06 删掉测试草稿 2113009679110496285，回读 404，exit 0
+        note: 删前读一次确认存在并打印标题，只接受显式 ID
+        implementation: delete_article-v1
+        previous-tested-time: null
+        opencli-command: zhihu delete-article
+        opencli-verification: pending
+      - name: 我的专栏列表
+        slug: list_columns
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: GET /api/v4/members/{token}/column-contributions；发布文章可选投专栏，不投也能发
+        previous-tested-time: null
+      - name: 投稿到专栏
+        slug: contribute_column
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 自己的专栏直接投；他人专栏需要对方审核
+        previous-tested-time: null
+      - name: 设置封面
+        slug: set_article_cover
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 走图片上传 + 文章 draft 的 title_image 字段
+        previous-tested-time: null
+      - name: 设置文章话题
+        slug: set_article_topics
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 话题决定文章进不进话题页，比回答的「问题」弱，但仍是分发入口
+        previous-tested-time: null
+      - name: 点赞文章
+        slug: vote_article
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        previous-tested-time: null
+      - name: 收藏文章
+        slug: favorite_article
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        previous-tested-time: null
+  - name: 想法
+    slug: pin
+    description: 短内容动态，与回答/文章并列的第三种发布形态
+    abilities:
+      - name: 查看我的想法
+        slug: list_pins
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        verify: GET /api/v4/members/{token}/pins
+        previous-tested-time: null
+      - name: 发布想法
+        slug: publish_pin
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        verify: 回读 pins 列表出现新 ID
+        note: 最轻的发布形态，几十字即可；但想法很难进推荐，对引流价值低
+        previous-tested-time: null
+      - name: 删除想法
+        slug: delete_pin
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        verify: DELETE /api/v4/pins/{id} 后回读消失
+        previous-tested-time: null
+      - name: 给想法点赞
+        slug: vote_pin
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        previous-tested-time: null
+  - name: 提问
+    slug: question
+    description: 问题本身，以及问题下的关注与邀请
+    abilities:
+      - name: 问题详情
+        slug: question_detail
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        verify: GET /api/v4/questions/{id}
+        note: 关注数、浏览数、回答数——决定「这题值不值得答」的三个数
+        previous-tested-time: null
+      - name: 看问题下的回答
+        slug: question_answers
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 按问题 ID 取高赞回答，用于选题与竞品观察
+        previous-tested-time: null
+      - name: 发起提问
+        slug: ask_question
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: POST /api/v4/questions；自问自答是明确的营销特征，不建议做进工具
+        previous-tested-time: null
+      - name: 关注问题
+        slug: follow_question
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        verify: POST 或 DELETE /api/v4/questions/{id}/followers，回读 is_following
+        previous-tested-time: null
+      - name: 邀请回答
+        slug: invite_answer
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 需要目标用户 ID；被邀请人是真人，属于对外打扰，默认不做批量
+        previous-tested-time: null
+      - name: 删除自己的提问
+        slug: delete_question
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 已有回答的提问通常删不掉，只能关闭
+        previous-tested-time: null
+  - name: 评论
+    slug: comment
+    description: 自己内容下的评论与回复
+    abilities:
+      - name: 读评论
+        slug: list_comments
+        using: true
+        tested-time: null
+        channel: web
+        risk: none
+        verify: GET /api/v4/{answers|articles}/{id}/comments，一级评论 + 楼中楼计数
+        evidence: 2026-12-06 对公开回答 14204568 跑通，返回 1 条一级评论（ID 52060517）
+        note: 评论两级结构：一级 + child_comments；只列一级，楼中楼给数量
+        implementation: list_comments-v1
+        previous-tested-time: 2026-12-06
+        opencli-command: zhihu list-comments
+        opencli-verification: pending
+      - name: 回复评论
+        slug: reply_comment
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        verify: 回读评论列表，出现自己的回复才算成功
+        note: 对外可见，措辞要先过内容检查；回复楼中楼要带父评论 ID
+        previous-tested-time: null
+      - name: 删自己的评论
+        slug: delete_comment
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        verify: 回读评论列表，该条消失才算成功
+        note: 只能删自己发的
+        previous-tested-time: null
+      - name: 给评论点赞
+        slug: vote_comment
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        previous-tested-time: null
+  - name: 关注
+    slug: social
+    description: 人际关系与站内消息
+    abilities:
+      - name: 关注用户
+        slug: follow_user
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        verify: POST /api/v4/members/{token}/followers，回读 is_following
+        previous-tested-time: null
+      - name: 关注者列表
+        slug: list_followers
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: GET /api/v4/members/{token}/followers
+        previous-tested-time: null
+      - name: 关注了谁
+        slug: list_followees
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        previous-tested-time: null
+      - name: 站内通知
+        slug: list_notifications
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: GET /api/v4/notifications/v2/recent；用来发现新评论与新关注
+        previous-tested-time: null
+      - name: 发私信
+        slug: send_message
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 不做：知乎对私信营销极其敏感，一封就可能封号；需要联系就走评论区
+        previous-tested-time: null
+  - name: 数据
+    slug: data
+    description: 自己内容的表现，来自公开接口与创作中心
+    abilities:
+      - name: 单篇数据
+        slug: item_stats
+        using: true
+        tested-time: null
+        channel: web
+        risk: none
+        verify: 回答走 /api/v4/answers/{id}，文章走 zhuanlan.zhihu.com/api/articles/{id}
+        evidence: 2026-12-06 对公开回答 14204568 跑通：赞同 3、评论 1、感谢 0、收藏 4；文章分支尚未真机验（账号暂无文章）
+        note: 知乎口径是「浏览 / 赞同 / 喜欢 / 收藏 / 评论」，没有「曝光」；回答接口不返回浏览量
+        implementation: item_stats-v1
+        previous-tested-time: 2026-12-06
+        opencli-command: zhihu item-stats
+        opencli-verification: pending
+      - name: 浏览量
+        slug: view_count
+        using: false
+        tested-time: null
+        channel: creator
+        risk: none
+        note: 阅读/播放数只在创作中心数据页，公开接口不给；这条是采集链路的关键缺口
+        previous-tested-time: null
+      - name: 账号概览
+        slug: account_overview
+        using: false
+        tested-time: null
+        channel: creator
+        risk: none
+        note: 粉丝数、获赞数、昨日阅读；拿不到就写 null，不写 0
+        previous-tested-time: null
+      - name: 涨粉数据
+        slug: follower_growth
+        using: false
+        tested-time: null
+        channel: creator
+        risk: none
+        previous-tested-time: null
+      - name: 内容分析
+        slug: content_analytics
+        using: false
+        tested-time: null
+        channel: creator
+        risk: none
+        note: 创作中心「内容分析」：单篇的阅读来源、完读率、互动率；比单篇计数更接近运营指标
+        previous-tested-time: null
+  - name: 调研
+    slug: research
+    description: 站内公开内容，与自有数据分开
+    abilities:
+      - name: 关键词搜索
+        slug: search
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        note: 待探：/api/v4/search_v3 真机返回 200 但按 type=question 过滤命中 0，字段结构要先摸清
+        previous-tested-time: null
+      - name: 热榜
+        slug: hot_list
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        note: api.zhihu.com/topstory/hot-list；选题最直接的入口
+        previous-tested-time: null
+      - name: 热搜词
+        slug: hot_search
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        previous-tested-time: null
+      - name: 话题下的问题
+        slug: topic_questions
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        note: GET /api/v4/topics/{id}/feeds/essence；按话题找可答的问题
+        previous-tested-time: null
+      - name: 看用户主页
+        slug: user_profile
+        using: false
+        tested-time: null
+        channel: public
+        risk: low
+        note: 他人主页的回答/文章列表与粉丝量
+        previous-tested-time: null
+  - name: 素材
+    slug: asset
+    description: 发布前的图片处理
+    abilities:
+      - name: 上传图片
+        slug: upload_image
+        using: false
+        tested-time: null
+        channel: web
+        risk: low
+        requires:
+          - 登录态
+          - 本地图片路径
+        verify: 返回图片 URL，且正文里能正常显示
+        note: 知乎图床是注册 → 传 OSS（zhihu-pics-upload.zhimg.com）→ 确认三步；回答与文章共用
+        previous-tested-time: null
+      - name: 校验图片可用
+        slug: validate_images
+        using: false
+        tested-time: null
+        channel: local
+        risk: none
+        note: 只查本地——绝对路径存在性、后缀、单张大小上限（知乎上限待真机确认），不做上传
+        previous-tested-time: null
+      - name: 图片压缩
+        slug: compress_image
+        using: false
+        tested-time: null
+        channel: local
+        risk: none
+        previous-tested-time: null
+      - name: 生成封面
+        slug: make_cover
+        using: false
+        tested-time: null
+        channel: local
+        risk: none
+        note: 文章封面建议 1200×675，比例 16:9
+        previous-tested-time: null
+  - name: 视频
+    slug: media
+    description: 视频回答与视频文章
+    abilities:
+      - name: 发布视频
+        slug: publish_video
+        using: false
+        tested-time: null
+        channel: web
+        risk: mid
+        note: 不做：用户明确排除视频，本工具链只做图文
+        previous-tested-time: null
+      - name: 视频转码状态
+        slug: video_status
+        using: false
+        tested-time: null
+        channel: web
+        risk: none
+        note: 不做：随视频一起排除
+        previous-tested-time: null
+      - name: 开直播
+        slug: live
+        using: false
+        tested-time: null
+        channel: web
+        risk: high
+        note: 不做：超出图文内容分发范围
+        previous-tested-time: null
+commands:
+  - command: zhihu where
+    ability: where
+  - command: zhihu whoami [--json]
+    ability: whoami
+  - command: zhihu list --type answer|article [--limit 20]
+    dispatch:
+      param: type
+      map:
+        answer: list_answers
+        article: list_articles
+  - command: zhihu draft --type answer|article --question <问题ID> --file <稿.md> [--exec]
+    dispatch:
+      param: type
+      map:
+        answer: save_answer_draft
+        article: save_article_draft
+  - command: zhihu publish --type answer --question <问题ID> --file <稿.md> [--images <路径>] [--exec]
+    dispatch:
+      param: type
+      map:
+        answer: publish_answer
+        article: publish_article
+  - command: zhihu publish --type article --file <稿.md> [--columns <专栏ID>] [--images <路径>] [--exec]
+    dispatch:
+      param: type
+      map:
+        answer: publish_answer
+        article: publish_article
+  - command: zhihu edit --type answer|article --id <内容ID> [--file <稿.md>] [--exec]
+    dispatch:
+      param: type
+      map:
+        answer: edit_answer
+        article: edit_article
+  - command: zhihu rm --type answer|article --id <内容ID> [--exec]
+    dispatch:
+      param: type
+      map:
+        answer: delete_answer
+        article: delete_article
+  - command: zhihu stats --type answer|article --id <内容ID>
+    ability: item_stats
+  - command: zhihu comments --type answer|article --id <内容ID> [--limit 20]
+    ability: list_comments
+  - command: zhihu upload --images <a.jpg,b.png>
+    ability: upload_image
+  - command: zhihu columns
+    ability: list_columns
+  - command: zhihu search --keyword <词>
+    ability: search
+  - command: zhihu maintain-session [--check] [--allow-untested]
+    ability: maintain_session
+rules:
+  - 所有写操作必须回读校验，未回读一律报"结果未确认"，不报成功，不自动重试。
+  - 写请求一律走页面内同源 fetch + x-xsrftoken + x-requested-with，不在 Node 侧拼签名。
+  - 删除只接受显式 ID，且必须带 --exec；禁止按标题或关键词模糊删。
+  - 社交动作（赞同/收藏/关注/回复）只允许单条显式 ID，不做批量、不做循环，避免风控。
+  - 平台缺的指标写 null，不写 0；0 只代表平台明确给出 0。
+  - 每次采集单独成行，不覆盖历史记录。
+  - 等待用状态判据不用固定 sleep；等待超时要带上当时所在 URL。
+  - 失败现场落运行目录 logs/zhihu/<能力>-<时间戳>-<UUID>.png/.txt，不覆盖旧文件；ZHIHU_DEBUG=1 打印每步耗时。
+session:
+  profile: Publish
+  port: 9667
+  port-env: ZHIHU_CDP_PORT
+  check-command: whoami

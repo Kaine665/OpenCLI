@@ -1,0 +1,206 @@
+sources:
+  doubao-cli-2.37.2:
+    type: cli
+    name: 豆包官方 CLI
+    command: doubao
+    version: 2.37.2
+    installed-location: "%LOCALAPPDATA%/doubao_cli/app/current/doubao.exe"
+    discovery: doubao --version
+    documentation: doubao --help
+    observed: 2026-12-19
+    note: 复用本地已安装的官方客户端与自身登录态；调用前查询实际版本。
+implementations:
+  cli_version-v1:
+    ability: cli_version
+    file: abilities/inspect.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: --version
+        purpose: 读取实际版本
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: bcdb881c176c0c18b3ab91bc53300142609c80f9f63ce5f1830040b32761ba7e
+    previous-tested-verification-fingerprint: 0a68fbbdadcdf4146656e157a9d91a6d04fd6ac88242b3364f15ec895b3e17e5
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 原生 CLI 版本 2.37.2 与来源登记一致
+  cli_help-v1:
+    ability: cli_help
+    file: abilities/inspect.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: --help
+        purpose: 读取实际命令帮助
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: b6d811787ecce26f1a226e0d144e36741da770ae58442dc700b0bd4fc81092af
+    previous-tested-verification-fingerprint: e05eb2acc9be45ee88428f5dbb911ca10ebee2ca7c287f553c510acb4cd9d61d
+    previous-fingerprint-basis: real-read
+  whoami-v1:
+    ability: whoami
+    file: abilities/inspect.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: auth status
+        purpose: 读取实际账号状态
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 47566436b2e0fbeda517a7640a53e2ae3d4beb25a215f4d27097b4e17cb658c8
+    previous-tested-verification-fingerprint: d612ba0ed773681b7cd1e2791a2c8e991b898389fee8b6d8ef5ca7c08fb42752
+    previous-fingerprint-basis: real-read
+  maintain_session-v1:
+    ability: maintain_session
+    file: abilities/inspect.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: auth status --verify
+        purpose: 官方账号会话验证
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: d887bce880fad23571981beb0a663fcd7721df8c6d8f07afe1d763a389f95b47
+    previous-tested-verification-fingerprint: 5c3ee60b8df03601685b854a58f4b1a4a4c1f726286116669a186352926c3bc8
+    previous-fingerprint-basis: real-read
+  authorize-v1:
+    ability: authorize
+    file: abilities/control.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: login
+        purpose: 官方人工授权
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: aea0bce0126e2ee55de8ccd09e2fa514d79942a6814a3dd09a77fe766fec4420
+    dry-run-verification-fingerprint: cb7bd9fc65324e75de49022efd9a0fefbe71e8ae8290ae4f3e7eb2dc8949d9ab
+    previous-tested-time: null
+  logout-v1:
+    ability: logout
+    file: abilities/control.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: logout
+        purpose: 退出账号
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: db4ad42a7fe40d97c72e038b21d4f71afa5efdd6671c830252b7a3fe81841b0b
+    dry-run-verification-fingerprint: 0ed28a5cc109e221b462cc3aadda7f4bfd0a619f592ed76ade2baf2b9efdc287
+    previous-tested-time: null
+  list_models-v1:
+    ability: list_models
+    file: abilities/inspect.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: model list --json
+        purpose: 模型与推理强度
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: baf9c372469ee7e23c49eb9de46bf524c45776b5c456aecc0241550f6b32e739
+    previous-tested-verification-fingerprint: bb8c7105f19004366877b2b81fdcd411c24786d06c4d2b399ba594e24956d393
+    previous-fingerprint-basis: real-read
+    opencli-verification: observed-read
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 原生查询返回 21 个模型，格式校验通过
+  list_sessions-v1:
+    ability: list_sessions
+    file: abilities/sessions.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: --list --json
+        purpose: 跨目录跨设备会话分页查询
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: d9fea47df92848856df320258c777cc618ef2e6b40aad63ef192651c6b3a3ff7
+    previous-tested-verification-fingerprint: 0722b07c8b1f3485234effcddfba3fe1dea1ae3b8cf7a76c2e681b8600db1e8b
+    previous-fingerprint-basis: real-read
+  export_session-v1:
+    ability: export_session
+    file: abilities/sessions.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: --export
+        purpose: 只读会话历史
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: ba7a1ad04de9a35f48f6b0f4e3759a709c0d408120923a6167c28b6587a20943
+    previous-tested-verification-fingerprint: e28199761d0cd5365bd000f2aa4cfaf043009c279383bef3fce2e3bbc5df5325
+    previous-fingerprint-basis: real-read
+  run_task-v1:
+    ability: run_task
+    file: abilities/task.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: -p - --json
+        purpose: 执行任务并导出对话回读
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: ccf61f4cdf608907dedc8bc434e2353dd5a65a8142da5e70062c4958c6615e10
+    dry-run-verification-fingerprint: 11f58b83aedd63f2e02e58792d03bc0bc684df20f18413040455d0723e26da96
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: ccf61f4cdf608907dedc8bc434e2353dd5a65a8142da5e70062c4958c6615e10
+    previous-tested-verification-fingerprint: 11f58b83aedd63f2e02e58792d03bc0bc684df20f18413040455d0723e26da96
+    previous-fingerprint-basis: real-write
+  resume_task-v1:
+    ability: resume_task
+    file: abilities/task.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: --resume <ID> -p - --json
+        purpose: 恢复任务和回读新增对话
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: eab6d902fac911d95a40d5c1e68e75656cc85a739e1964ebef08069094f15932
+    dry-run-verification-fingerprint: 4460cb272b94576c3950daaf535c272d4fd885e2ca70932858eb95f9da7c5880
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: eab6d902fac911d95a40d5c1e68e75656cc85a739e1964ebef08069094f15932
+    previous-tested-verification-fingerprint: 4460cb272b94576c3950daaf535c272d4fd885e2ca70932858eb95f9da7c5880
+    previous-fingerprint-basis: real-write
+  service_status-v1:
+    ability: service_status
+    file: abilities/inspect.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: --service-status
+        purpose: 查询服务状态
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 3989df1a7bca65e5e81b6c6ccce76528e80735ab360465af54a0d2b1ae8d5168
+    previous-tested-verification-fingerprint: 25f240928238bb96f24561ee4e4234beea2bbf9bfe969a7d8a4f589c60b943a9
+    previous-fingerprint-basis: real-read
+  start_service-v1:
+    ability: start_service
+    file: abilities/control.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: --service-start
+        purpose: 启动后台服务
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 3be39163c9e2bba179f943fa223e7f845bc3b9138d06a93bfd1391d405bad45b
+    dry-run-verification-fingerprint: 250a5eb4408a66c92e93b4e5940ba8eafb66d57a46545652581b59a3457d8682
+    previous-tested-time: null
+  stop_service-v1:
+    ability: stop_service
+    file: abilities/control.mjs
+    sources:
+      - ref: doubao-cli-2.37.2
+        mode: invoke
+        command: --service-stop
+        purpose: 停止后台服务
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 284753e896b77e97c16fce3cd640f5a289414197854e1eac2df13bcfa56a998c
+    dry-run-verification-fingerprint: de7d7e75bc7e33f55183a5dd593b7e503b4605031b180a99765fc7bbf75854e9
+    previous-tested-time: null

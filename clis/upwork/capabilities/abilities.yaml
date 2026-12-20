@@ -1,0 +1,907 @@
+version: 2
+platform: upwork
+categories:
+  - name: 账号与授权
+    slug: account
+    abilities:
+      - name: 授权 Upwork 官方 MCP
+        slug: authorize
+        using: true
+        tested-time: null
+        channel: mcp
+        risk: low
+        verify: 用户完成 OAuth 授权后，实际握手并读取服务工具清单。
+        implementation: authorize-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork authorize
+        opencli-verification: pending
+      - name: 查询已授权工具及参数
+        slug: list_api_tools
+        using: true
+        tested-time: null
+        channel: mcp
+        risk: none
+        verify: 返回实时 tools/list 及服务版本。
+        implementation: list_api_tools-v1
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork list-api-tools
+        opencli-verification: pending
+      - name: 查询登录账号与身份
+        slug: whoami
+        using: true
+        tested-time: null
+        risk: none
+        implementation: whoami-v1
+        verify: 确认实际返回自由职业者账号名称与角色
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork upa-whoami
+        opencli-verification: observed-read
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 官方 MCP 实际账号查询成功
+      - name: 维持与核验授权
+        slug: maintain_session
+        using: true
+        tested-time: null
+        risk: low
+        effect: read-only
+        implementation: maintain_session-v1
+        verify: 支持主动 OAuth 令牌续期并实际读取账号列表
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork maintain-session
+        opencli-verification: pending
+      - name: 查询可用组织与角色
+        slug: list_organizations
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询 Connects 余额
+        slug: connects_balance
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询自由职业者工作台概览
+        slug: freelancer_dashboard
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询雇主工作台概览
+        slug: client_dashboard
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询 Agency 工作台概览
+        slug: agency_dashboard
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询服务端工具帮助
+        slug: tool_help
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询工具确认权限
+        slug: tool_permissions
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 修改工具确认权限
+        slug: set_tool_permissions
+        using: false
+        tested-time: null
+        risk: high
+        note: 保留官方确认设置并由用户明确处理
+        previous-tested-time: null
+      - name: 购买 Connects
+        slug: buy_connects
+        using: false
+        tested-time: null
+        risk: high
+        note: 涉及付款，人工操作
+        previous-tested-time: null
+  - name: 职位发现
+    slug: jobs
+    abilities:
+      - name: 搜索职位
+        slug: search_jobs
+        using: true
+        tested-time: 2026-12-20
+        risk: none
+        implementation: search_jobs-v1
+        verify: 按指定查询与限制返回有 ID 和链接的实际职位，保留服务端分页信息
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork search-jobs
+        opencli-verification: read-verified
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 查询 AI automation 限制 2 条，唯一 ID 与首条详情标题一致
+      - name: 查询职位详情
+        slug: job_detail
+        using: true
+        tested-time: 2026-12-20
+        risk: none
+        implementation: job_detail-v1
+        verify: 回读职位 ID、标题和实际投递条件
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork job-detail
+        opencli-verification: read-verified
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 首条搜索职位的实际详情 ID 与标题一致
+      - name: 查询客户公开信息
+        slug: client_detail
+        using: true
+        tested-time: null
+        risk: none
+        implementation: client_detail-v1
+        verify: 按实际职位核对公开客户记录
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork client-detail
+        opencli-verification: pending
+      - name: 查询客户历史职位与雇佣情况
+        slug: client_job_history
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询职位推荐
+        slug: list_recommended_jobs
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询收藏职位
+        slug: list_saved_jobs
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 收藏职位
+        slug: save_job
+        using: false
+        tested-time: null
+        risk: low
+        previous-tested-time: null
+      - name: 取消收藏职位
+        slug: unsave_job
+        using: false
+        tested-time: null
+        risk: low
+        previous-tested-time: null
+      - name: 查询保存的搜索
+        slug: list_saved_searches
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 保存搜索条件
+        slug: save_search
+        using: false
+        tested-time: null
+        risk: low
+        previous-tested-time: null
+      - name: 删除保存的搜索
+        slug: delete_saved_search
+        using: false
+        tested-time: null
+        risk: low
+        previous-tested-time: null
+      - name: 隐藏或反馈职位
+        slug: hide_job
+        using: false
+        tested-time: null
+        risk: low
+        previous-tested-time: null
+      - name: 取消隐藏职位
+        slug: unhide_job
+        using: false
+        tested-time: null
+        risk: low
+        previous-tested-time: null
+      - name: 查询职位相似报价区间
+        slug: rate_insights
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+  - name: 投递与面试
+    slug: proposals
+    abilities:
+      - name: 查询我的投递列表
+        slug: list_proposals
+        using: true
+        tested-time: null
+        risk: none
+        implementation: list_proposals-v1
+        verify: 以指定状态取得真实投递列表并保留分页与状态标签
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork list-proposals
+        opencli-verification: observed-read
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 官方 MCP 返回投递列表和分页字段
+      - name: 查询投递详情与状态
+        slug: proposal_detail
+        using: true
+        tested-time: null
+        risk: none
+        implementation: proposal_detail-v1
+        verify: 实际回读投递 ID 和状态
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork proposal-detail
+        opencli-verification: pending
+      - name: 查询投递所需 Connects 和资格
+        slug: proposal_requirements
+        using: true
+        tested-time: null
+        risk: none
+        implementation: proposal_requirements-v1
+        verify: 核对实际职位可投递状态、Connects 成本及余额
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork proposal-requirements
+        opencli-verification: pending
+      - name: 准备投递草稿
+        slug: draft_proposal
+        using: true
+        tested-time: null
+        risk: none
+        implementation: draft_proposal-v1
+        note: 本地审阅，结合实际职位条件检查输入，无远端投递变化
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork draft-proposal
+        opencli-verification: pending
+      - name: 创建官方投递预览
+        slug: preview_proposal
+        using: true
+        tested-time: null
+        risk: low
+        implementation: preview_proposal-v1
+        note: 检查重复投递及邀请，再取得服务端 preview_id 并回读，等待选定真实目标验收
+        previous-tested-time: null
+        opencli-command: upwork preview-proposal
+        opencli-verification: pending
+      - name: 提交投递
+        slug: submit_proposal
+        using: false
+        tested-time: null
+        risk: high
+        note: 涉及 Connects 与对外申请，必须经过平台明确确认
+        previous-tested-time: null
+      - name: 修改投递
+        slug: edit_proposal
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 撤回投递
+        slug: withdraw_proposal
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询投递统计与结果
+        slug: proposal_stats
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询待确认预览
+        slug: get_preview
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 发起 AI 面试
+        slug: start_ai_interview
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询面试邀请
+        slug: list_invitations
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 接受面试邀请
+        slug: accept_invitation
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 拒绝面试邀请
+        slug: decline_invitation
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+  - name: 自由职业者资料与作品集
+    slug: profile
+    abilities:
+      - name: 查询自己的个人资料
+        slug: profile_detail
+        using: true
+        tested-time: null
+        risk: none
+        implementation: profile_detail-v1
+        verify: 回读本人资料标识及标题
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork profile-detail
+        opencli-verification: observed-read
+        opencli-verified-at: 2026-12-20
+        opencli-evidence: 官方 MCP 返回个人资料数据及身份核验字段
+      - name: 查询个人资料亮点
+        slug: profile_highlights
+        using: true
+        tested-time: null
+        risk: none
+        implementation: profile_highlights-v1
+        verify: 获取真实工作历史、作品集亮点及证书数据
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork profile-highlights
+        opencli-verification: pending
+      - name: 准备资料修改草稿
+        slug: draft_profile_update
+        using: true
+        tested-time: null
+        risk: none
+        implementation: draft_profile_update-v1
+        note: 根据真实线上资料生成标题、简介、技能的本地修改前后对照
+        previous-tested-time: 2026-12-19
+        opencli-command: upwork draft-profile-update
+        opencli-verification: pending
+      - name: 查询公开自由职业者资料
+        slug: user_lookup
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 修改资料标题与简介
+        slug: edit_profile
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 修改技能
+        slug: edit_skills
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 修改时薪
+        slug: edit_hourly_rate
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 修改工作可用性
+        slug: edit_availability
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 修改资料可见性
+        slug: edit_profile_visibility
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 修改资料类别
+        slug: edit_profile_categories
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 修改资料所在地
+        slug: edit_profile_location
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 修改介绍视频
+        slug: edit_intro_video
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 管理资料语言
+        slug: edit_profile_languages
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 管理证书
+        slug: edit_certificates
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 管理其他经历
+        slug: edit_other_experience
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 查询可用性徽章与资料广告状态
+        slug: profile_boost_status
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 管理可用性徽章
+        slug: manage_availability_badge
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 管理资料广告
+        slug: manage_profile_boost
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询工作历史与评价
+        slug: list_work_history
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询作品集
+        slug: list_portfolio
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询作品集详情
+        slug: portfolio_detail
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 新增作品集
+        slug: create_portfolio
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 编辑作品集
+        slug: edit_portfolio
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 删除作品集
+        slug: delete_portfolio
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询经历与学历
+        slug: list_experience
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 编辑经历与学历
+        slug: edit_experience
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+  - name: 消息与客户沟通
+    slug: messages
+    abilities:
+      - name: 查询会话列表
+        slug: list_conversations
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询会话消息
+        slug: list_messages
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 发送消息
+        slug: send_message
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 上传消息附件
+        slug: upload_attachment
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 修改会话设置
+        slug: edit_conversation
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 修改已发送消息
+        slug: edit_message
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询会议及可约时间
+        slug: list_meetings
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询会议记录与摘要
+        slug: meeting_detail
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 安排或改期会议
+        slug: schedule_meeting
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 取消会议
+        slug: cancel_meeting
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询附件上传状态
+        slug: attachment_upload_status
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 确认附件上传
+        slug: confirm_attachment_upload
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+  - name: Offer 与合同
+    slug: contracts
+    abilities:
+      - name: 查询 Offer 列表
+        slug: list_offers
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询 Offer 详情
+        slug: offer_detail
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 接受 Offer
+        slug: accept_offer
+        using: false
+        tested-time: null
+        risk: high
+        note: 签订合同由本人确认
+        previous-tested-time: null
+      - name: 拒绝 Offer
+        slug: decline_offer
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 请求修改 Offer
+        slug: request_offer_change
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询合同列表
+        slug: list_contracts
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询合同详情
+        slug: contract_detail
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询里程碑
+        slug: list_milestones
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 提交里程碑成果
+        slug: submit_milestone
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 请求修改里程碑
+        slug: request_milestone_change
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询工时记录
+        slug: list_time_entries
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 登记手动工时
+        slug: add_time_entry
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 结束合同
+        slug: close_contract
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 暂停或恢复合同
+        slug: manage_contract_status
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 留下合同反馈
+        slug: leave_feedback
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+  - name: 客户招聘与团队
+    slug: hiring
+    abilities:
+      - name: 搜索自由职业者
+        slug: search_talent
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询组织发布的职位
+        slug: list_job_posts
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 创建职位
+        slug: create_job_post
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 编辑职位
+        slug: edit_job_post
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 关闭职位
+        slug: close_job_post
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询收到的投递
+        slug: list_received_proposals
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询候选人投递详情
+        slug: received_proposal_detail
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 标记候选人
+        slug: shortlist_talent
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 邀请自由职业者
+        slug: invite_talent
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 发送 Offer
+        slug: send_offer
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 创建里程碑
+        slug: create_milestone
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 批准及支付里程碑
+        slug: approve_milestone
+        using: false
+        tested-time: null
+        risk: high
+        note: 付款由本人确认
+        previous-tested-time: null
+      - name: 修改合同工时上限
+        slug: edit_hourly_limit
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询组织成员
+        slug: list_team_members
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 修改团队成员权限
+        slug: edit_team_permissions
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 查询及管理雇主人才收藏列表
+        slug: manage_talent_lists
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 查询 Agency 作品集
+        slug: list_agency_portfolio
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 管理 Agency 作品集
+        slug: edit_agency_portfolio
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 修改雇主组织资料
+        slug: edit_company
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+      - name: 建立或修改团队
+        slug: edit_team
+        using: false
+        tested-time: null
+        risk: high
+        previous-tested-time: null
+  - name: 报表与其他业务
+    slug: reports
+    abilities:
+      - name: 查询收入报表
+        slug: earnings_report
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询支出报表
+        slug: spending_report
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询交易记录
+        slug: list_transactions
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询可提现余额
+        slug: available_balance
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询工时日记与截图
+        slug: work_diary
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 查询账单发票
+        slug: list_invoices
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 搜索官方帮助中心
+        slug: search_help
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 提交平台反馈
+        slug: submit_feedback
+        using: false
+        tested-time: null
+        risk: mid
+        previous-tested-time: null
+      - name: 提现
+        slug: withdraw_funds
+        using: false
+        tested-time: null
+        risk: high
+        note: 涉及付款，人工操作
+        previous-tested-time: null
+      - name: 查询 Project Catalog 项目
+        slug: list_catalog_projects
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 创建 Project Catalog 项目
+        slug: create_catalog_project
+        using: false
+        tested-time: null
+        risk: mid
+        note: 官方 MCP 暂不支持
+        previous-tested-time: null
+      - name: 编辑 Project Catalog 项目
+        slug: edit_catalog_project
+        using: false
+        tested-time: null
+        risk: mid
+        note: 官方 MCP 暂不支持
+        previous-tested-time: null
+      - name: 查询通知
+        slug: list_notifications
+        using: false
+        tested-time: null
+        risk: none
+        previous-tested-time: null
+      - name: 修改通知设置
+        slug: edit_notifications
+        using: false
+        tested-time: null
+        risk: low
+        previous-tested-time: null
+commands:
+  - command: upwork login [--allow-untested]
+    ability: authorize
+  - command: upwork tools [--allow-untested]
+    ability: list_api_tools
+  - command: upwork whoami [--account <账号名称>]
+    ability: whoami
+  - command: upwork maintain-session [--refresh] [--account <账号名称>]
+    ability: maintain_session
+  - command: upwork search [--query <关键词>] [--title <标题>] [--skills <技能,技能>] [--category <类别>] [--limit 5] [--sort recency|relevance|client_total_charge|client_rating] [--job-type fixed|hourly] [--proposals-max <数值>] [--verified-payment-only] [--cursor <地址>] [--full-details]
+    ability: search_jobs
+  - command: upwork detail --id <职位ID|链接>
+    ability: job_detail
+  - command: upwork client --id <职位ID|链接>
+    ability: client_detail
+  - command: upwork proposals [--status Accepted|Declined|Withdrawn|Offered|Activated|Archived|Hired|Pending] [--limit 10] [--cursor <游标>]
+    ability: list_proposals
+  - command: upwork proposal --id <投递ID>
+    ability: proposal_detail
+  - command: upwork proposal-requirements --id <职位ID|链接>
+    ability: proposal_requirements
+  - command: upwork draft --file <投递草稿JSON>
+    ability: draft_proposal
+  - command: upwork preview-proposal --file <投递草稿JSON> --exec [--allow-untested]
+    ability: preview_proposal
+  - command: upwork profile
+    ability: profile_detail
+  - command: upwork draft-profile --file <资料修改JSON>
+    ability: draft_profile_update
+  - command: upwork highlights [--state completed|in_progress] [--page 1]
+    ability: profile_highlights

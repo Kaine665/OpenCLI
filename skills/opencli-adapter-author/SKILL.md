@@ -93,3 +93,9 @@ for adapter patterns, `api-discovery.md` for request investigation,
 `output-design.md` for result fields, `field-decode-playbook.md` for opaque fields,
 and `deep-recon.md` for difficult private protocols. Site notes and fixtures are
 optional knowledge aids; older reference checklists are not mandatory workflows.
+
+## Migrated capability records
+
+For platforms with a capabilities/ directory, inspect abilities.yaml before inventing a capability name. The opencli-command field maps each implemented stable slug to its normal native command; using: false records known unimplemented capabilities. Read implementations.yaml to identify the active source modules, source versions, multiple source references, and previous verification evidence. Source replacement is allowed after validating the same capability semantics, registering the evidence, and updating the active implementation.
+
+Use native OpenCLI commands for acceptance and compare against platform facts. Check the expected account and target before external writes, and read the actual result afterward. A dry-run only verifies the preview path. A previous-tested-* field describes historical evidence from the prior runtime. Record new real read/write verification separately. Prefer official CLI, API and MCP when appropriate, and research alternatives independently when an implementation fails. See docs/upa-migration.md for the migrated browser profiles and verification script.

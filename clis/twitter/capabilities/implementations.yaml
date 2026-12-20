@@ -1,0 +1,383 @@
+sources:
+  migration-base:
+    type: local-source
+    name: Previous local adapter / x
+    location: previous local adapter source
+    version: 0.1.0
+    commit: null
+    note: 迁移自工作区已有代码；源目录未提供 Git 版本，以各能力文件 SHA-256 标识迁入内容。
+  cdp:
+    type: api
+    name: Chrome DevTools Protocol
+    version: null
+    documentation: https://chromedevtools.github.io/devtools-protocol/
+  twitter-cli:
+    type: open-source
+    repository: https://github.com/jackwener/twitter-cli
+    version: null
+    commit: null
+    license: Apache-2.0
+    note: 历史实现的接口与参数参考，确切提交待追溯。
+  twitter-openapi:
+    type: open-source
+    repository: https://github.com/fa0311/twitter-openapi
+    version: null
+    commit: null
+    note: 运行时从 main/src/config/placeholder.json 刷新映射；历史快照的提交未知。
+  transaction-id-0.3.3:
+    type: open-source
+    repository: https://github.com/Lqm1/x-client-transaction-id
+    version: 0.3.3
+    commit: null
+    license: MIT
+    package: x-client-transaction-id
+  x-graphql:
+    type: api
+    name: X 网站 GraphQL
+    version: null
+    note: 内部接口；queryId 随平台变化。
+  browser-launcher:
+    type: local-source
+    name: MarketingAutomation Browser launch.ps1
+    location: "%LOCALAPPDATA%/MarketingAutomation/Browser/launch.ps1"
+    version: null
+    commit: null
+    note: 复用既有专用浏览器启动器及对应用户数据目录。
+  session-maintenance-core:
+    type: local-source
+    name: 本项目的会话维护实现
+    path: core/session.mjs
+    version: v1
+  write-validation-v1:
+    type: local-source
+    name: UPA 危险操作前置与回读加固
+    path: core/write-result.mjs
+    version: v1
+implementations:
+  where-v1:
+    ability: where
+    file: abilities/where.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器连接和调试端口查询
+    migration-sha256: 378039508bbcbc081684f90ef7e67a900b66cf0a3d7b095a50b72fe1e10541d7
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: a027deff352e6f4016c77b57bdb83f25688013c17b6791aaf936a8e41ac89dfe
+    previous-tested-verification-fingerprint: 1b765f9424897f2ed56fd2b2ec8fc4f2b0c4073672c2a4fed9023ea3d4c9beb5
+    previous-fingerprint-basis: real-read
+  whoami-v1:
+    ability: whoami
+    file: abilities/whoami.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+    migration-sha256: d04983177d5dc02bd3b0aab20a544a76d9cd6fa00ec29ce66ee319d2b7b23eac
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: a38f1269113bde15721b5772ab6924e1f16b69d3b1c76be545a67157065dfdfd
+    previous-tested-verification-fingerprint: 51e4c03e06caf63cc6a3f933d1cc669570b1c71dea99eb97e992121803413e6e
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 实际登录身份与本机登记账号 ID 一致
+  account_stats-v1:
+    ability: account_stats
+    file: abilities/account_stats.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+    migration-sha256: b200181d0d993c7a69f1c615c9801c86007bca8aa5c0f4bf1f6deb9431946499
+    tested-time: null
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: 600731281dab58ada6c3db72c0232e5c6fa69f313b77fd300c674915c86a9a5e
+    previous-fingerprint-basis: historical-baseline
+  publish-v1:
+    ability: publish
+    file: abilities/publish.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+      - ref: transaction-id-0.3.3
+        purpose: 写请求 transaction ID 生成
+        mode: dependency
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 9d187d82987e8d8a7aef1e74501f3f24a31221ab6a25cda74d4674666db71460
+    tested-time: null
+    dry-run-tested-time: 2026-12-19
+    dry-run-fingerprint: 819f62bd5f77ac5caa981887f948998f7c7e3ccf125cf73fff58c01acd1ae1b4
+    dry-run-verification-fingerprint: c96b1095aa34eebcc4685364cf01603587396bb6a2a3caca93695ba8dcc6296a
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  reply-v1:
+    ability: reply
+    file: abilities/reply.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+      - ref: transaction-id-0.3.3
+        purpose: 写请求 transaction ID 生成
+        mode: dependency
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 8984e5b081ebef04cd627c804a5ac7800956c18d956e9c0d0032d32e2d305842
+    tested-time: null
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  quote-v1:
+    ability: quote
+    file: abilities/quote.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+      - ref: transaction-id-0.3.3
+        purpose: 写请求 transaction ID 生成
+        mode: dependency
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: eb09a6970f30ea7cf0249cb0883a1c04d11fd23456d376cd4f4df3d5a671d7f0
+    tested-time: null
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+  list_posts-v1:
+    ability: list_posts
+    file: abilities/list_posts.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+    migration-sha256: 6196aba68196a172e3a51e28577ed0a1211e6262ab0f8c28755f7a9f35b6bf4a
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 9216586ac2c04b87d9ed12c4140abb56cf64e99efde69c5bb6f3cdf33618f052
+    previous-tested-verification-fingerprint: 15e1f7dbdb10d9c1e80c78ed9485295f7456d1ae94cc54838ecac4454ee14566
+    previous-fingerprint-basis: real-read
+  post_detail-v1:
+    ability: post_detail
+    file: abilities/post_detail.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+    migration-sha256: 0e59e9ac9f8e83ea3d73e9de5e49054f1790913b8fd5decf755dd27427f1df6c
+    tested-time: null
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: fed8834f98358cd08bdf8241648fae7cfb8bfb2349f98b9e4268c19cd7616a5c
+    previous-fingerprint-basis: historical-baseline
+  post_stats-v1:
+    ability: post_stats
+    file: abilities/post_stats.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+    migration-sha256: c3039e9c4030b6d083a1d102d75948f35ba0a94a289698e0d91290092c3ba0a1
+    tested-time: null
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: bf96b14459dd90b06e8687e2a471914756e6c0daf2dea6855be3c0f6ef349028
+    previous-fingerprint-basis: historical-baseline
+  delete_post-v1:
+    ability: delete_post
+    file: abilities/delete_post.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+      - ref: transaction-id-0.3.3
+        purpose: 写请求 transaction ID 生成
+        mode: dependency
+      - ref: write-validation-v1
+        purpose: 显式执行门禁、账号预检或结果核对及异常语义加固
+    migration-sha256: 9c9e085eff2beebf9fec26f26daf30d5d29868687a114beb2e7a226c0170afea
+    tested-time: null
+    previous-tested-time: null
+    verification-note: 本次行为变更后需在明确授权的真实写入对象复验；本地干跑与模拟结果不更新真实验证日期。
+    opencli-verification: dry-run
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 明确测试 ID，返回删除预览，无提交
+  search-v1:
+    ability: search
+    file: abilities/search.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+    migration-sha256: 473d8d3d5788931f7b555af9f314a488864c07934b157f74e85346d3c5a4be2f
+    tested-time: null
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: 853663829f8d2a86093d3736b249ec3541c87391e0280eba04db213715a27060
+    previous-fingerprint-basis: historical-baseline
+  user_lookup-v1:
+    ability: user_lookup
+    file: abilities/user_lookup.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+    migration-sha256: 1f5fa4ee52b282d5e9513009b34d67808e206b41a9a4d1ae530d9e146b374a87
+    tested-time: null
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: 1af91aa4907001a46ada9c22177fb24be85563eb50e653ca9530b74f2b77dd0a
+    previous-fingerprint-basis: historical-baseline
+  user_posts-v1:
+    ability: user_posts
+    file: abilities/user_posts.mjs
+    sources:
+      - ref: migration-base
+        purpose: 现有本地 CLI 代码迁入
+        mode: ported
+      - ref: cdp
+        purpose: 浏览器会话与页面控制
+      - ref: x-graphql
+        purpose: 网站 GraphQL 数据或操作
+      - ref: twitter-openapi
+        purpose: GraphQL queryId 映射参考
+        path: src/config/placeholder.json
+        mode: reference
+      - ref: twitter-cli
+        purpose: operation、参数及响应解析参考
+        mode: reference
+    migration-sha256: a058ab148d66bda82a529c3cb25fff38f82b6fceb19046a5456fa4e3d5cfb5fb
+    tested-time: null
+    previous-tested-time: 2026-12-18
+    previous-tested-fingerprint: c441d15f7c76526b65152dcde0918bca6f62deeacd2331d953c8fc31479172f3
+    previous-fingerprint-basis: historical-baseline
+  maintain_session-v1:
+    ability: maintain_session
+    file: abilities/maintain_session.mjs
+    sources:
+      - ref: browser-launcher
+        purpose: 确认专用 profile 归属并在需要时启动 Chrome
+      - ref: migration-base
+        purpose: 复用该平台已有 whoami 登录态核验
+        path: abilities/whoami.mjs
+      - ref: session-maintenance-core
+        purpose: 统一的 profile 归属检查、启动决策与账号状态核验
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 47c6ed4fbb13152627a39e9899408ffb2f1f94bf727d8314fe85de7d1c8eefa3
+    previous-fingerprint-basis: real-read

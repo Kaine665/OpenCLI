@@ -1,0 +1,241 @@
+sources:
+  upwork-mcp:
+    type: api
+    name: Upwork 官方 MCP Server
+    version: null
+    base: https://mcp.upwork.com/mcp
+    documentation: https://www.upwork.com/ai/mcp
+    observed: 2026-12-19
+    observed-server: envoy-ai-gateway v1.0.4
+    note: 实际 tools/list 返回 53 个工具。网关标识与平台业务 API 版本分开记录，具体 schema 随官方服务变化。
+  upwork-graphql:
+    type: api
+    name: Upwork GraphQL API
+    version: null
+    documentation: https://www.upwork.com/developer/
+    note: 需单独批准的 API Key 及对应权限；旧 REST API 已弃用。
+  upwork-mcp-terms:
+    type: documentation
+    name: Upwork API & MCP Terms of Use
+    version: "2.5"
+    url: https://www.upwork.com/legal#apimcpterms
+  mcp-typescript-sdk:
+    type: dependency
+    name: Model Context Protocol TypeScript SDK
+    version: 1.32.3
+    url: https://github.com/modelcontextprotocol/typescript-sdk
+    license: MIT
+    note: 仅作为协议传输与 OAuth 客户端依赖；业务实现位于本适配器。
+implementations:
+  authorize-v1:
+    ability: authorize
+    file: abilities/authorize.mjs
+    sources:
+      - ref: upwork-mcp
+        purpose: 官方 OAuth 授权及握手
+      - ref: mcp-typescript-sdk
+        purpose: OAuth 及 Streamable HTTP 协议
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 487fcc5989a5c735cedbc1639853a2c2e0377426fabe2c07d02395e04526fa48
+    previous-fingerprint-basis: historical-baseline
+  list_api_tools-v1:
+    ability: list_api_tools
+    file: abilities/list_api_tools.mjs
+    sources:
+      - ref: upwork-mcp
+        purpose: 当前账号可访问的工具名称和参数
+      - ref: mcp-typescript-sdk
+        purpose: tools/list 及协议连接
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 7c81e1bd291781ea7e1cd3a163b519854f3d3812874766799e6fb37e0f214481
+    previous-fingerprint-basis: historical-baseline
+  whoami-v1:
+    ability: whoami
+    file: abilities/whoami.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__list_accounts
+        purpose: 查询当前账号及角色
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 33f799bf894893225c982b3d3248358eb2b086a2345d7b4253e570daefb244d0
+    previous-tested-verification-fingerprint: 5b72c46963ab90d27a3ae3db708a89e21c2386d0d5d4774a4677085b3f6d78b0
+    previous-fingerprint-basis: real-read
+    opencli-verification: observed-read
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 官方 MCP 实际账号查询成功
+  maintain_session-v1:
+    ability: maintain_session
+    file: abilities/maintain_session.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__list_accounts
+        purpose: 复验授权
+      - ref: mcp-typescript-sdk
+        purpose: OAuth 令牌自动续期
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: f991d4330aca145e16c286246d51a443fecc7c44375c001c2f2b72d56740d8c8
+    previous-tested-verification-fingerprint: 225161b99e0bdfeebcc34cd26b1cc24b734dc4f5339e908531ab29816f7320be
+    previous-fingerprint-basis: historical-baseline
+  search_jobs-v1:
+    ability: search_jobs
+    file: abilities/search_jobs.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__find_jobs / search
+        purpose: 指定条件查询及分页
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 52e03f1e2570521f3dd6f0ced385c6c126008028686f3e0fb71dafc45abaf292
+    previous-tested-verification-fingerprint: 2ee8fab64edae892fd0fd6e708658441f716157955db1e4d2c033ff35481f2f5
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 查询 AI automation 限制 2 条，唯一 ID 与首条详情标题一致
+  job_detail-v1:
+    ability: job_detail
+    file: abilities/job_detail.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__find_jobs / get
+        purpose: 职位详情、客户及投递条件
+    tested-time: 2026-12-20
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 94c564bb0e64e8b550549516e53f11cc3751c2a262a0e2ca90c843ae25f9f1c4
+    previous-tested-verification-fingerprint: f0bafb93a9cf07b2dbca23087fc3b56a374f45d58c514892b7fd8b4ef8a44c83
+    previous-fingerprint-basis: real-read
+    opencli-verification: read-verified
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 首条搜索职位的实际详情 ID 与标题一致
+  client_detail-v1:
+    ability: client_detail
+    file: abilities/job_detail.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__find_jobs / get
+        purpose: 职位对应客户公开记录
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 97fc0631ace8025689cc5bbd4719bd4a406a9a04fd27d339eed3a87856062d77
+    previous-tested-verification-fingerprint: 796f2cf6585603d4ce5e806be2bf88c859d86e947a2ab93b94236d0e16521881
+    previous-fingerprint-basis: real-read
+  list_proposals-v1:
+    ability: list_proposals
+    file: abilities/list_proposals.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__list_freelancer_proposals / list
+        purpose: 所属账号真实投递记录
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: e7a9e2d5a9c2d8474286a4d0439159a1395df2c047af5fa78f2e17e872adf226
+    previous-tested-verification-fingerprint: 113a2217052e5849b2a05f3ffc9159b65def0903728bc6cbf1cb37fa2a665cda
+    previous-fingerprint-basis: real-read
+    opencli-verification: observed-read
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 官方 MCP 返回投递列表和分页字段
+  proposal_detail-v1:
+    ability: proposal_detail
+    file: abilities/proposal_detail.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__list_freelancer_proposals / get
+        purpose: 实际投递详情和状态
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 0b2756d5b226475c26005f0a01ec02c40b1499860fe247a585047adaf9c029ab
+    previous-tested-verification-fingerprint: aa16e432248a38a27a5bdf7dea626f85bbd6a321133fc30ea3c3c10873b8b544
+    previous-fingerprint-basis: real-read
+  profile_detail-v1:
+    ability: profile_detail
+    file: abilities/profile_detail.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__get_profile / get
+        purpose: 本人资料与经历
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 04f2eb1e6677afab3f4638d3fb813f51d97d9e666a1cf68416069ae019c61be4
+    previous-tested-verification-fingerprint: 4371409f9f4e4112ad2f0ba6eecb47e234a67136507b1c56be6b1a80b55f1a22
+    previous-fingerprint-basis: real-read
+    opencli-verification: observed-read
+    opencli-verified-at: 2026-12-20
+    opencli-evidence: 官方 MCP 返回个人资料数据及身份核验字段
+  profile_highlights-v1:
+    ability: profile_highlights
+    file: abilities/profile_highlights.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__get_profile / list_highlights
+        purpose: 实际工作历史、证书与作品集亮点
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: fa4a493aeec08d26a56e5bef1dbd6a8f233ddcf648ae7b304492bdfed1e67188
+    previous-tested-verification-fingerprint: b8a14775661a2c36a484ab65ba629dcc600adc807c3f55c7ed5bc17ca1eec8b5
+    previous-fingerprint-basis: real-read
+  proposal_requirements-v1:
+    ability: proposal_requirements
+    file: abilities/job_detail.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__find_jobs / get
+        purpose: 读取真实资格及 Connects 成本与余额
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: 9623c574a94f47de66b85614ed9a72b9fadd62cdf8246244dffa7176dadf0d85
+    previous-tested-verification-fingerprint: db8b3446ee3ef6d27e433c3b296d1bf159755f175c7a809f6f249d940e0be7d0
+    previous-fingerprint-basis: real-read
+  draft_proposal-v1:
+    ability: draft_proposal
+    file: abilities/draft_proposal.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__find_jobs / get
+        purpose: 核对目标职位、成本与余额
+      - ref: upwork-mcp
+        endpoint: upwork__manage_proposals / create
+        purpose: 参考官方草稿参数与限制，当前不发出该调用
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: e87159e718052007261617b450120f3d26ef3782192caca75ee4feded381182b
+    previous-tested-verification-fingerprint: 3ac3b1b4cca98e585d99fc6957079e7d3634b00b45132a7629a07a4e44b6cefe
+    previous-fingerprint-basis: local-dry-run
+  preview_proposal-v1:
+    ability: preview_proposal
+    file: abilities/preview_proposal.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__find_jobs / get
+        purpose: 检查实际职位与 Connects
+      - ref: upwork-mcp
+        endpoint: upwork__list_freelancer_proposals / invitations + list
+        purpose: 核对邀请及重复投递
+      - ref: upwork-mcp
+        endpoint: upwork__get_profile / list_highlights
+        purpose: 核对用户选中的亮点
+      - ref: upwork-mcp
+        endpoint: upwork__manage_proposals / create
+        purpose: 生成服务端待确认预览
+      - ref: upwork-mcp
+        endpoint: upwork__get_preview / get
+        purpose: 回读待确认预览
+    tested-time: null
+    previous-tested-time: null
+  draft_profile_update-v1:
+    ability: draft_profile_update
+    file: abilities/draft_profile_update.mjs
+    sources:
+      - ref: upwork-mcp
+        endpoint: upwork__get_profile / get
+        purpose: 获取真实改前资料
+      - ref: upwork-mcp
+        endpoint: upwork__update_profile
+        purpose: 参考官方标题、简介和技能更新字段限制
+    tested-time: null
+    previous-tested-time: 2026-12-19
+    previous-tested-fingerprint: e5b1e2c2702452e896e9206d3e5b9930e4cabb8a7bca8fd52ba562fa9121a1c2
+    previous-tested-verification-fingerprint: 66fc19e1edadc6cd43b5e2105c1416f350241127f8e6afaeaf37b35eaad2256e
+    previous-fingerprint-basis: local-dry-run

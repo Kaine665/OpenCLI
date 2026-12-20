@@ -1,0 +1,11 @@
+# 简明提交标题（描述本次改动）
+
+Client:
+Model:
+Changes:
+Reason:
+
+# Client 填实际使用的客户端，例如 Codex、豆包、Claude Code、Cursor。
+# Model 填实际模型名称和可知版本；客户端未提供型号时如实填写 unknown。
+# Changes 说明完成的功能、修复、配置或文档改动。
+# Reason 说明改动的起因、需求或验证发现的问题。

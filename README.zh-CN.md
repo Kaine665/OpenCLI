@@ -409,3 +409,5 @@ Albato、Goofish 和 Taobao 需要从本地 adapter 子目录安装，见[安装
 输出警告，保留身份信息。可重试显式浏览器清理，或手动关闭残留的一次性 adapter
 标签；不要重复已经完成的网站写入。显式 `browser close` 会报错退出；一次性 adapter 仍可能返回
 已经完成的操作结果。
+
+> 本 Fork 的平台移植能力、来源登记、安装调用和验收记录见 [UPA 平台能力移植说明](docs/upa-migration.md)。
